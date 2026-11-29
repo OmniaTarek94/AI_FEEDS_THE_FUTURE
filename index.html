@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Feeds the Future</title>
+<meta name="description" content="A student-built AI smart farm for UAE homes: six connected systems, Al-Harith the scout robot and a bilingual voice assistant. Dubai Schools Al Khawaneej.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident student-startup site for judges, families and investors
+   IDEA the prototype farm board itself, lifted into 3D at dusk over the desert
+   PICTURE a live 3D model of the farm you can drag, Al-Harith driving its black road, zones labelled
+   COLOUR desert night green ground, sand, leaf green; UAE red only for alerts and the flag
+   TYPE Outfit for display, Readex Pro for text and Arabic
+   LAYOUT full-bleed 3D hero with the title in its upper-left sky; phone: title, model, readouts */
+:root{color-scheme:dark;--bg:#07130c;--panel:#0e2216;--panel2:#132c1d;--ink:#eef6ef;--mute:#a9c2b0;--sand:#e9c995;--leaf:#8be36f;--red:#e4002b;--line:#21402c;--blue:#6cc6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,"Readex Pro",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h2 em{font-style:normal;color:var(--leaf)}
+h3{font-size:21px}
+.ar{display:block;font:500 .5em "Readex Pro",sans-serif;color:var(--mute);letter-spacing:0;margin-top:8px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17.5px;color:var(--mute);max-width:60ch;margin:16px 0 0}
+nav{position:fixed;inset:0 0 auto;z-index:30;background:#07130ccc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px Outfit,sans-serif;text-decoration:none;flex:none}
+.brand img{width:38px;height:38px;border-radius:50%;background:#fff}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center;color:#d6e6da}
+.links a:hover,.links a:focus-visible{background:#ffffff14;outline:none}
+@media(max-width:760px){.brand span{display:none}}
+/* hero + 3D */
+.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:grid;background:radial-gradient(120% 80% at 70% 10%,#2a4a2f 0%,#10261a 45%,#07130c 80%)}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,#3b2c18 70%,#2a1f11);opacity:.55;pointer-events:none}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#scene:active{cursor:grabbing}
+.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:min(760px,62%);background:linear-gradient(90deg,#07130cf2 0%,#07130cb0 60%,transparent);pointer-events:none;z-index:1}
+.hcopy{position:relative;z-index:2;align-self:start;padding:110px max(5vw,16px) 0;max-width:640px;pointer-events:none}
+.hcopy h1{font-size:clamp(44px,6.4vw,84px)}
+.hcopy h1 b{color:var(--leaf)}
+.hcopy p{font-size:clamp(17px,1.6vw,20px);color:#d5e6d9;margin:16px 0 0;max-width:42ch}
+.trip{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;color:#d5e6d9}
+.flag{width:54px;height:27px;border-radius:3px;box-shadow:0 0 0 2px #fff;flex:none}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font:600 16px Outfit,sans-serif;text-decoration:none;border:1px solid #ffffff33}
+.btn.main{background:var(--leaf);color:#07130c;border:0}
+.readouts{position:absolute;z-index:2;left:max(5vw,16px);bottom:28px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 32px)}
+.ro{background:#0b1d12d9;border:1px solid #ffffff1f;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.ro small{display:block;color:var(--mute);font-size:12.5px}
+.ro b{font:700 22px Outfit,sans-serif;white-space:nowrap}
+.ro.note{font-size:12.5px;color:var(--mute);align-self:flex-end;background:transparent;border:0;padding:0 4px 4px}
+.hint3d{position:absolute;z-index:2;right:max(5vw,16px);bottom:30px;font-size:13.5px;color:#d5e6d9;background:#0b1d12cc;border-radius:20px;padding:8px 14px}
+.tag3d{position:absolute;z-index:3;transform:translate(-50%,-100%);font:600 13px "Readex Pro",sans-serif;background:#fffffff0;color:#10261a;border-radius:16px;padding:5px 11px;white-space:nowrap;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 12px #0005;transition:opacity .2s}
+.tag3d.on{border-color:var(--red);background:#fff7dc}
+.zinfo{position:absolute;z-index:4;right:max(5vw,16px);top:96px;width:min(340px,calc(100% - 32px));background:#0b1d12f0;border:1px solid #ffffff22;border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(8px)}
+.zinfo h3{font-size:20px}.zinfo p{margin:8px 0 0;color:#d5e6d9;font-size:15px}
+.zinfo .ar{font-size:14px}
+@media(max-width:600px){.tag3d{font-size:11.5px;padding:3px 8px}}
+@media(max-width:860px){.hero::after{display:none}.hero{min-height:auto;grid-template-rows:auto 400px auto}.hcopy{padding-top:92px}#scene{position:relative;grid-row:2;height:400px}.readouts,.hint3d{position:static;grid-row:3;margin:0 16px}.readouts{margin-top:-8px}.hint3d{display:none}.zinfo{position:relative;grid-row:4;right:auto;top:auto;margin:14px 16px 26px;width:auto}}
+/* robot */
+.robot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.rfig{background:linear-gradient(160deg,#173723,#0c1f14);border-radius:24px;aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid var(--line)}
+.rfig svg{position:absolute;inset:0;width:100%;height:100%}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.cl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.cl i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 8px}
+.cl b{font:700 18px Outfit,sans-serif;display:block}.cl span{font-size:13.5px;color:var(--mute)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative;color:#d5e6d9}
+.ticks li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:7px;border-left:3px solid var(--leaf);border-bottom:3px solid var(--leaf);transform:rotate(-45deg)}
+@media(max-width:860px){.robot{grid-template-columns:1fr}}
+/* challenge */
+.ch{background:#1c150b}
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:34px;background:#3a2c17;border-radius:20px;overflow:hidden}
+.c1{background:#22190d;padding:24px}
+.c1 b{font:800 clamp(34px,4vw,54px) Outfit,sans-serif;color:var(--sand);display:block;line-height:1;white-space:nowrap}
+.c1 b.w{font-size:clamp(26px,2.6vw,34px);white-space:normal;padding-block:8px}
+.c1 p{margin:12px 0 0;color:#d9c7a6}
+@media(max-width:900px){.chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.chs{grid-template-columns:1fr}}
+/* systems */
+.syss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.sy{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sy .art{height:150px;background:linear-gradient(160deg,#1b3d27,#0f2618);position:relative}
+.sy .art svg{position:absolute;inset:0;width:100%;height:100%}
+.sy .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sy .no{font-size:13px;color:var(--mute)}
+.sy .no b{color:#07130c;background:var(--leaf);border-radius:8px;padding:1px 8px;margin-left:6px;font-weight:600}
+.sy p{margin:0;color:#c9dccf;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pills span{font-size:12.5px;border:1px solid #ffffff26;border-radius:20px;padding:3px 10px;color:#d5e6d9}
+@media(max-width:980px){.syss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.syss{grid-template-columns:1fr}}
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.lfig{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.lfig svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:700 18px Outfit,sans-serif;font-style:normal;color:#07130c}
+.step p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.loop{grid-template-columns:1fr}}
+/* impact */
+.imp{background:linear-gradient(180deg,#0e2216,#07130c)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.stat{border-top:3px solid var(--leaf);padding-top:16px}
+.stat b{font:800 clamp(40px,5vw,64px) Outfit,sans-serif;display:block;line-height:1;white-space:nowrap}
+.stat p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* gallery */
+.galhead{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.galhead .nav2{margin-left:auto;display:flex;gap:8px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.nav2 button:focus-visible{outline:2px solid var(--leaf)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(340px,80vw);margin:0;scroll-snap-align:start;background:var(--panel);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.gal figure.wide{flex-basis:min(620px,88vw)}
+.gal img{width:100%;height:420px;object-fit:cover}
+.gal figcaption{padding:12px 16px 16px;font-size:15px}.gal figcaption b{display:block;font:600 17px Outfit,sans-serif}
+.gal figcaption span{color:var(--mute)}
+@media(max-width:600px){.gal img{height:340px}}
+/* assistant */
+.asst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.phone{width:min(360px,100%);background:#0b1a11;border:10px solid #1d2a22;border-radius:42px;box-shadow:0 30px 70px #0008;overflow:hidden;justify-self:center}
+.ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#11281a;border-bottom:1px solid #ffffff14}
+.ph-top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.ph-top b{font:600 16px Outfit,sans-serif;display:block}.ph-top small{color:var(--mute);font-size:12.5px}
+.live{margin-left:auto;font-size:12px;font-weight:600;color:#07130c;background:var(--leaf);border-radius:10px;padding:2px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px}
+.tile{background:#132c1d;border-radius:12px;padding:8px 10px}
+.tile small{display:block;color:var(--mute);font-size:12px}.tile b{font:700 17px Outfit,sans-serif;white-space:nowrap}
+.chat{height:300px;overflow-y:auto;padding:6px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.45}
+.msg.u{align-self:flex-end;background:var(--leaf);color:#07130c;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#1a3626;border-bottom-left-radius:4px}
+.sugg{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 12px;scrollbar-width:none}
+.sugg button{flex:none;font:500 13px "Readex Pro",sans-serif;background:#132c1d;color:var(--ink);border:1px solid #ffffff22;border-radius:16px;padding:8px 12px;cursor:pointer;min-height:38px}
+.ph-in{display:flex;gap:6px;padding:10px 12px 14px;border-top:1px solid #ffffff14}
+.ph-in input{flex:1;font:16px "Readex Pro",sans-serif;background:#132c1d;border:1px solid #ffffff22;border-radius:14px;color:var(--ink);padding:10px 12px}
+.ph-in button{border:0;border-radius:14px;background:var(--leaf);color:#07130c;font:600 15px Outfit,sans-serif;padding:0 16px;cursor:pointer}
+.small{font-size:13.5px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.asst{grid-template-columns:1fr}}
+/* dashboard */
+.dash{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:center}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px #0007}
+.feat{display:grid;gap:10px;margin-top:20px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.feat b{font:600 16px Outfit,sans-serif}.feat span{display:block;color:var(--mute);font-size:14.5px}
+@media(max-width:900px){.dash{grid-template-columns:1fr}}
+/* business */
+.biz{background:var(--panel)}
+.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.pk{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
+.pk.adv{border:2px solid var(--leaf)}
+.pk .price{font:800 clamp(30px,3.4vw,42px) Outfit,sans-serif;white-space:nowrap;margin-top:6px}
+.pk ul{padding-left:18px;margin:12px 0 0;color:#d5e6d9}.pk li{margin:4px 0}
+.scroll{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--bg);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{color:var(--leaf);font-weight:600}
+@media(max-width:700px){.packs{grid-template-columns:1fr}}
+/* team + footer */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.tm{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 22px Outfit,sans-serif;color:#07130c}
+.tm h3{margin-top:12px}.tm p{margin:4px 0 0;color:var(--mute)}
+.made{margin-top:18px;padding:16px 20px;border-radius:16px;border:1px dashed #ffffff33;color:#d5e6d9;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:800px){.team{grid-template-columns:1fr}}
+footer{background:#040b07}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.logos{display:flex;gap:14px;align-items:center}
+.logos .p{width:62px;height:62px;border-radius:50%;background:#fff}
+.logos .s{background:#fff;border-radius:12px;padding:6px 12px}.logos .s img{height:48px;width:auto}
+footer p{margin:0;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="AI Feeds the Future logo"><span>AI Feeds the Future</span></a>
+  <div class="links"><a href="#al-harith">Al-Harith</a><a href="#challenge">Challenge</a><a href="#systems">Systems</a><a href="#impact">Impact</a><a href="#build">The build</a><a href="#assistant">Assistant</a><a href="#business">Business</a><a href="#team">Team</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-label="3D model of the AI Feeds the Future prototype farm. Drag to rotate."></canvas>
+  <div class="hcopy">
+    <h1>Growing food where <b>the desert</b> says no.</h1>
+    <p>Six smart systems and one scout robot help UAE homes grow more food with less water, built by three students at Dubai Schools Al Khawaneej.</p>
+    <div class="trip"><svg class="flag" viewBox="0 0 12 6" role="img" aria-label="Flag of the United Arab Emirates"><rect width="12" height="2" fill="#00732F"/><rect width="12" height="2" y="2" fill="#fff"/><rect width="12" height="2" y="4" fill="#000"/><rect width="3" height="6" fill="#FF0000"/></svg>
+      <span>Representing the UAE in Rome · 30 Nov – 4 Dec 2026</span></div>
+    <div class="ctas"><a class="btn main" href="#systems">Explore the systems</a><a class="btn" href="#assistant">Talk to Al-Harith</a></div>
+  </div>
+  <div class="zinfo" id="zinfo" aria-live="polite"><h3 id="zt">Al-Harith, the scout robot<span class="ar" id="zta">الحارث</span></h3><p id="zp">Drives the black line around the farm and checks every plant with its camera. Tap a label on the farm to explore each zone.</p></div>
+  <div class="readouts" id="readouts">
+    <div class="ro"><small>Soil moisture</small><b id="r-soil">41%</b></div>
+    <div class="ro"><small>Air temperature</small><b id="r-temp">27 °C</b></div>
+    <div class="ro"><small>Humidity</small><b id="r-hum">58%</b></div>
+    <div class="ro"><small>Tank</small><b id="r-tank">78%</b></div>
+    <div class="ro note">Demo readings</div>
+  </div>
+  <div class="hint3d">Drag to rotate the farm</div>
+</header>
+
+<section class="band" id="al-harith"><div class="wrap robot">
+  <div class="rfig"><svg viewBox="0 0 480 360" role="img" aria-label="Al-Harith scanning a tomato plant">
+    <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3740"/><stop offset="1" stop-color="#171c21"/></linearGradient></defs>
+    <rect x="0" y="262" width="480" height="98" fill="#24402c"/><rect x="0" y="282" width="480" height="30" fill="#14171a"/>
+    <g transform="translate(330 140)"><rect x="-5" y="40" width="10" height="90" fill="#3d6b2f"/><circle cx="-30" cy="40" r="34" fill="#2f7d2a"/><circle cx="24" cy="26" r="30" fill="#3a9433"/><circle cx="0" cy="-4" r="30" fill="#2f7d2a"/>
+      <circle cx="-26" cy="58" r="17" fill="#e53935"/><circle cx="22" cy="52" r="15" fill="#9ccc65"/><circle cx="6" cy="18" r="13" fill="#e53935"/></g>
+    <path d="M206 168 L300 120 L300 210 Z" fill="#8be36f" opacity=".18"/>
+    <g transform="translate(90 170)"><ellipse cx="80" cy="128" rx="96" ry="10" fill="#0006"/>
+      <rect x="0" y="40" width="170" height="70" rx="18" fill="url(#rb)"/><rect x="18" y="52" width="80" height="42" rx="8" fill="#5fe08a"/>
+      <circle cx="42" cy="73" r="7" fill="#0b4d2c"/><circle cx="74" cy="73" r="7" fill="#0b4d2c"/>
+      <rect x="112" y="0" width="34" height="46" rx="8" fill="#3a4148"/><circle cx="129" cy="20" r="10" fill="#6cc6ff"/><circle cx="129" cy="20" r="4" fill="#0b2a3a"/>
+      <circle cx="28" cy="114" r="20" fill="#0d0f11"/><circle cx="142" cy="114" r="20" fill="#0d0f11"/><circle cx="28" cy="114" r="7" fill="#555"/><circle cx="142" cy="114" r="7" fill="#555"/>
+      <circle cx="156" cy="56" r="6" fill="#8be36f"/></g>
+    <g font-family="Readex Pro,sans-serif" font-size="15" fill="#eef6ef"><text x="232" y="96">camera</text><path d="M228 100 L222 132" stroke="#eef6ef" stroke-width="1.5"/></g>
+  </svg></div>
+  <div>
+    <h2>Meet <em>Al-Harith</em>, the robot that checks every crop.<span class="ar">تعرّف على الحارث</span></h2>
+    <p class="lead">Instead of a costly picking arm, Al-Harith inspects. It drives the farm's black line, stops at each plant and sorts what it sees, so the owner knows exactly what to harvest, leave or remove.</p>
+    <div class="cls"><div class="cl"><i style="background:#e53935"></i><b>Ripe</b><span>Harvest</span></div><div class="cl"><i style="background:#9ccc65"></i><b>Unripe</b><span>Leave to grow</span></div><div class="cl"><i style="background:#8a5a22"></i><b>Damaged</b><span>Remove, recycle</span></div></div>
+    <ul class="ticks"><li>Built on a Rocky robot base (16 × 22 cm) that follows a black line</li><li>ACEBOTT ESP32 camera with a model trained in Teachable Machine</li><li>Signals with lights and sound; accuracy testing in progress</li></ul>
+  </div>
+</div></section>
+
+<section class="band ch" id="challenge"><div class="wrap">
+  <h2>Farming in one of the hottest, driest places on Earth.<span class="ar">التحدي</span></h2>
+  <div class="chs">
+    <div class="c1"><b>≈ 90%</b><p>of the UAE's food is imported.</p></div>
+    <div class="c1"><b>45 °C+</b><p>summer heat makes outdoor farming hard.</p></div>
+    <div class="c1"><b class="w">Scarce water</b><p>limited freshwater and high evaporation.</p></div>
+    <div class="c1"><b class="w">Food waste</b><p>when crops are damaged or picked too late.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="systems"><div class="wrap">
+  <h2>Six systems. <em>One farm.</em><span class="ar">ستة أنظمة، مزرعة واحدة</span></h2>
+  <p class="lead">Each system senses its own part of the farm. Together they share one AI that decides what to do and explains it to the owner.</p>
+  <div class="syss">
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect y="112" width="300" height="38" fill="#14171a"/><g transform="translate(110 56)"><rect width="80" height="34" rx="9" fill="#2a3138"/><rect x="8" y="7" width="36" height="18" rx="4" fill="#5fe08a"/><rect x="54" y="-16" width="16" height="20" rx="4" fill="#3a4148"/><circle cx="62" cy="-6" r="5" fill="#6cc6ff"/><circle cx="14" cy="40" r="10" fill="#0d0f11"/><circle cx="66" cy="40" r="10" fill="#0d0f11"/></g></svg></div>
+      <div class="body"><div class="no">System 01<b>Flagship</b></div><h3>Al-Harith scout robot</h3><p>Patrols the farm, photographs each plant and sorts crops as ripe, unripe or damaged.</p><div class="pills"><span>Computer vision</span><span>Line following</span><span>ESP32 camera</span></div></div></article>
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="40" y="62" width="220" height="70" rx="8" fill="#7a4b2a" stroke="#c99665" stroke-width="5"/><g fill="#3a9433"><circle cx="80" cy="80" r="14"/><circle cx="130" cy="80" r="14"/><circle cx="180" cy="80" r="14"/><circle cx="230" cy="80" r="14"/><circle cx="105" cy="112" r="14"/><circle cx="155" cy="112" r="14"/><circle cx="205" cy="112" r="14"/></g><rect x="252" y="34" width="8" height="40" fill="#2b2f33"/><path d="M60 40 q4 8 0 12 q-4-4 0-12z M150 30 q4 8 0 12 q-4-4 0-12z" fill="#6cc6ff"/></svg></div>
+      <div class="body"><div class="no">System 02</div><h3>Soil plots and smart irrigation</h3><p>Soil-moisture sensors in Plot 1 and Plot 2 switch each pump on only when the soil is dry.</p><div class="pills"><span>Soil moisture</span><span>Auto pumps</span><span>micro:bit</span></div></div></article>
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="50" y="40" width="200" height="90" rx="10" fill="#eef3f4"/><g><rect x="64" y="54" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="82" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="110" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/></g><g fill="#58a83a"><circle cx="84" cy="56" r="10"/><circle cx="120" cy="56" r="10"/><circle cx="156" cy="56" r="10"/><circle cx="192" cy="56" r="10"/><circle cx="102" cy="84" r="10"/><circle cx="138" cy="84" r="10"/><circle cx="174" cy="84" r="10"/><circle cx="210" cy="84" r="10"/><circle cx="84" cy="112" r="10"/><circle cx="120" cy="112" r="10"/><circle cx="156" cy="112" r="10"/><circle cx="192" cy="112" r="10"/></g></svg></div>
+      <div class="body"><div class="no">System 03</div><h3>Hydroponic grow bed</h3><p>Plants grow in water instead of soil. Our basil grew 3 cm in 7 days with no soil.</p><div class="pills"><span>Up to 90% less water</span><span>Water-level alert</span><span>Pump cycle</span></div></div></article>
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="92" y="34" width="116" height="96" rx="8" fill="#dff1fb" opacity=".9" stroke="#8fb9cc" stroke-width="3"/><rect x="112" y="50" width="76" height="50" fill="#c7ced4" stroke="#8d969e" stroke-width="2"/><g fill="#6cc6ff"><path d="M124 108q5 8 0 12q-5-4 0-12z"/><path d="M150 112q5 8 0 12q-5-4 0-12z"/><path d="M176 106q5 8 0 12q-5-4 0-12z"/></g><path d="M40 60 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/><path d="M210 70 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/></svg></div>
+      <div class="body"><div class="no">System 04</div><h3>Water from the air (AWH)</h3><p>Cools humid air below its dew point so water condenses into droplets for irrigation. Shown as a display model.</p><div class="pills"><span>Dew point</span><span>Humidity-based</span><span>Optional add-on</span></div></div></article>
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="80" y="64" width="140" height="70" rx="6" fill="#d9a066" stroke="#9c6a3c" stroke-width="3"/><path d="M70 68 L150 30 L230 68Z" fill="#a8683a"/><g fill="#24468a" stroke="#9fb3d1"><path d="M96 64 L130 46 L150 46 L118 64Z"/><path d="M124 64 L154 46 L176 46 L148 64Z"/><path d="M154 64 L180 46 L204 46 L180 64Z"/></g><rect x="138" y="94" width="26" height="40" rx="3" fill="#6b4425"/><g transform="translate(110 118)"><ellipse rx="13" ry="10" fill="#fff"/><circle cx="10" cy="-8" r="7" fill="#fff"/><path d="M16 -9 l6 2 -6 2z" fill="#f2a31b"/></g><circle cx="204" cy="84" r="6" fill="#e4002b"/></svg></div>
+      <div class="body"><div class="no">System 05</div><h3>Solar smart chicken house</h3><p>Watches temperature and humidity, runs a fan to cool the hens, and a motion sensor sets off a light and siren to scare animals away.</p><div class="pills"><span>Solar powered</span><span>Fan control</span><span>PIR predator alarm</span></div></div></article>
+    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="146" y="40" width="8" height="96" fill="#2b2f33"/><rect x="110" y="44" width="80" height="6" rx="3" fill="#1d2125"/><g fill="#1d2125"><circle cx="110" cy="40" r="11"/><circle cx="190" cy="40" r="11"/><circle cx="150" cy="22" r="11"/></g><rect x="160" y="86" width="56" height="34" rx="3" fill="#24468a" stroke="#9fb3d1" stroke-width="2"/><circle cx="235" cy="36" r="16" fill="#e9c995"/></svg></div>
+      <div class="body"><div class="no">System 06</div><h3>Weather station</h3><p>An ACEBOTT station measures temperature, humidity and wind, so the farm can plan watering and cooling.</p><div class="pills"><span>Temperature</span><span>Humidity</span><span>Wind</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="loop" style="padding-top:0"><div class="wrap loop">
+  <div class="lfig"><svg viewBox="0 0 520 520" role="img" aria-label="The farm loop: sense, think, act, talk, around the farm AI">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8be36f"/></marker></defs>
+    <circle cx="260" cy="260" r="170" fill="none" stroke="#21402c" stroke-width="26"/>
+    <g fill="none" stroke="#8be36f" stroke-width="5" marker-end="url(#ah)"><path d="M300 94 A170 170 0 0 1 424 220"/><path d="M426 300 A170 170 0 0 1 300 426"/><path d="M220 426 A170 170 0 0 1 96 300"/><path d="M94 220 A170 170 0 0 1 220 94"/></g>
+    <circle cx="260" cy="260" r="92" fill="#132c1d" stroke="#8be36f" stroke-width="2"/>
+    <text x="260" y="252" text-anchor="middle" font-family="Outfit,sans-serif" font-size="26" font-weight="700" fill="#eef6ef">Farm AI</text>
+    <text x="260" y="280" text-anchor="middle" font-family="Readex Pro,sans-serif" font-size="15" fill="#a9c2b0">one brain, six systems</text>
+    <g font-family="Outfit,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#07130c">
+      <circle cx="260" cy="90" r="40" fill="#6cc6ff"/><text x="260" y="96">Sense</text>
+      <circle cx="430" cy="260" r="40" fill="#8be36f"/><text x="430" y="266">Think</text>
+      <circle cx="260" cy="430" r="40" fill="#e9c995"/><text x="260" y="436">Act</text>
+      <circle cx="90" cy="260" r="40" fill="#f29bd0"/><text x="90" y="266">Talk</text>
+    </g></svg></div>
+  <div>
+    <h2>One loop, <em>no guesswork.</em><span class="ar">كيف يعمل النظام</span></h2>
+    <p class="lead">The farm reacts to what its sensors see, not to a fixed timer.</p>
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><i style="background:#6cc6ff">1</i><div><h3>Sense</h3><p>Weather, soil moisture, water levels, chicken-house sensors and Al-Harith's camera.</p></div></div>
+      <div class="step"><i style="background:#8be36f">2</i><div><h3>Think</h3><p>Rules for irrigation, cooling and safety, plus AI that recognises crops from images.</p></div></div>
+      <div class="step"><i style="background:#e9c995">3</i><div><h3>Act</h3><p>Waters only dry soil, cools the hens, scares predators away and flags crops to harvest.</p></div></div>
+      <div class="step"><i style="background:#f29bd0">4</i><div><h3>Talk</h3><p>Al-Harith answers the owner by voice in Arabic or English, using the live readings.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band imp" id="impact"><div class="wrap">
+  <h2>Less waste. Less water. <em>More food.</em><span class="ar">لماذا يهم</span></h2>
+  <div class="stats">
+    <div class="stat"><b>24/7</b><p>monitoring of soil, water, weather and animals</p></div>
+    <div class="stat"><b>6</b><p>connected smart systems on one farm</p></div>
+    <div class="stat"><b>≤ 90%</b><p>less water for hydroponic plants than for soil</p></div>
+    <div class="stat"><b>2</b><p>languages: Al-Harith speaks Arabic and English</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+  <div class="galhead"><h2>Real machines, <em>built by hand.</em><span class="ar">من صنع الطالبات</span></h2>
+    <div class="nav2"><button id="gprev" aria-label="Previous photo">‹</button><button id="gnext" aria-label="Next photo">›</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photos of the build">
+    <figure><img src="img/build1.jpg" alt="A student cutting material for the prototype" loading="lazy"><figcaption><b>Fabrication</b><span>Cutting and assembling the farm parts</span></figcaption></figure>
+    <figure><img src="img/build2.jpg" alt="A student coding and testing a robot controller" loading="lazy"><figcaption><b>Coding and testing</b><span>Programming the boards and robot</span></figcaption></figure>
+    <figure><img src="img/build3.jpg" alt="A student assembling sensors in a soil plot" loading="lazy"><figcaption><b>Sensors and assembly</b><span>Wiring the soil plots and sensors</span></figcaption></figure>
+    <figure class="wide"><img src="img/build4.jpg" alt="Heat-pressing a 'Ripe' label for the sorting boxes" loading="lazy"><figcaption><b>Labelling</b><span>Making the ripe and recycle labels</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="assistant" style="background:var(--panel)"><div class="wrap asst">
+  <div>
+    <h2>Al-Harith, the <em>voice of the farm.</em><span class="ar">الحارث، صوت المزرعة</span></h2>
+    <p class="lead">Owners just ask. Al-Harith reads the live sensors and answers in Arabic or English, so anyone can run the farm, even without farming experience.</p>
+    <ul class="ticks"><li>Understands English and Emirati Arabic</li><li>Answers only from real readings, and says when a sensor is offline</li><li>Runs on the farm's own laptop with Whisper speech recognition</li></ul>
+    <p class="small">Try it on the phone. This demo uses sample readings; the real assistant runs on our farm dashboard with live sensors.</p>
+  </div>
+  <div class="phone">
+    <div class="ph-top"><img src="logo.png" alt=""><div><b>Al-Harith</b><small>watching 6 systems</small></div><span class="live">Demo</span></div>
+    <div class="tiles"><div class="tile"><small>Soil</small><b>41%</b></div><div class="tile"><small>Tank</small><b>78%</b></div><div class="tile"><small>Temp</small><b>27 °C</b></div></div>
+    <div class="chat" id="chat"></div>
+    <div class="sugg" id="sugg"></div>
+    <form class="ph-in" id="askf"><input id="askq" dir="auto" placeholder="Ask Al-Harith…" aria-label="Ask Al-Harith"><button>Ask</button></form>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap dash">
+  <div class="shot"><img src="img/dashboard.jpg" alt="The farm dashboard showing Plot 2 with soil moisture graph, plants and pump controls" loading="lazy"></div>
+  <div>
+    <h2>The whole farm, <em>on one screen.</em><span class="ar">لوحة التحكم</span></h2>
+    <div class="feat">
+      <div><b>Live readings and graphs</b><span>Every zone, updated every few seconds, with history from 15 minutes to 7 days.</span></div>
+      <div><b>Smart alerts</b><span>Dry soil, low tank, heat in the chicken house, predators, damaged crops.</span></div>
+      <div><b>Plant by plant</b><span>Al-Harith's latest result and scan history for each plant.</span></div>
+    </div>
+    <p class="small">Our dashboard, shown in simulation mode.</p>
+  </div>
+</div></section>
+
+<section class="band biz" id="business"><div class="wrap">
+  <h2>Two packages for <em>UAE homes.</em><span class="ar">النموذج التجاري</span></h2>
+  <p class="lead">For UAE families first, then GCC countries with similar heat, space and resources.</p>
+  <div class="packs">
+    <div class="pk"><h3>Basic</h3><div class="price">AED 9,200</div><ul><li>Solar power and irrigation</li><li>Soil-moisture sensors</li><li>Hydroponics and smart chicken house</li><li>Al-Harith robot and voice assistant</li></ul></div>
+    <div class="pk adv"><h3>Advanced</h3><div class="price">AED 11,000</div><ul><li>Everything in Basic</li><li>4 extra watering zones</li><li>A second Al-Harith robot</li><li>AWH add-on (optional)</li></ul></div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Illustrative figures</th><th>Basic</th><th>Advanced</th></tr></thead><tbody>
+    <tr><td>Parts cost (BOM)</td><td>AED 6,110</td><td>AED 7,320</td></tr>
+    <tr><td>Margin before other costs</td><td>≈ 33.6%</td><td>≈ 33.5%</td></tr>
+    <tr><td>Optional subscription</td><td>AED 49 / month</td><td>AED 99 / month</td></tr>
+    <tr><td>Estimated payback</td><td>≈ 2.3 years</td><td>≈ 16 months</td></tr></tbody></table></div>
+  <p class="small">Illustrative estimates based on assumed savings and home production.</p>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <h2>The team <em>behind it all.</em><span class="ar">فريق العمل</span></h2>
+  <div class="team">
+    <div class="tm"><div class="av" style="background:#8be36f">A</div><h3>Alia Al Falasi</h3><p>Robot build and coding</p></div>
+    <div class="tm"><div class="av" style="background:#6cc6ff">R</div><h3>Roudha Al Hammadi</h3><p>Design and woodwork</p></div>
+    <div class="tm"><div class="av" style="background:#e9c995">S</div><h3>Shatha Adel</h3><p>Research and presentation</p></div>
+  </div>
+  <div class="made"><span><b>100% made by students</b> under teacher supervision.</span><span>Supervisors: Ms. Omnia Tarek and Dr. Samar Amer</span></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="logos"><img class="p" src="logo.png" alt="AI Feeds the Future logo"><span class="s"><img src="school.png" alt="Dubai Schools Al Khawaneej"></span></div>
+  <p>AI Feeds the Future · Dubai Schools Al Khawaneej · Dubai, UAE<br>Fibonacci competition and 9th ITECX International Congress, Rome · 2026</p>
+</div></footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script>
+{
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  // ---------------- zone texts (shared by the 3D labels) ----------------
+  const ZONES = {
+    harith: ['Al-Harith, the scout robot', 'الحارث', 'Drives the black line around the farm and checks every plant with its camera: ripe, unripe or damaged.'],
+    plot1: ['Plot 1', 'الحوض الأول', 'A soil plot with its own moisture sensor and pump. It is watered only when the soil is dry.'],
+    plot2: ['Plot 2', 'الحوض الثاني', 'The second soil plot, with its own sensor and pump, so each plot gets exactly the water it needs.'],
+    hydro: ['Hydroponics', 'الزراعة المائية', 'Plants grow in water instead of soil. Our basil grew 3 cm in 7 days with no soil.'],
+    tank: ['Water tank', 'خزان الماء', 'Feeds the plot pumps. The pumps stop automatically if the tank is empty.'],
+    awh: ['AWH unit', 'حصاد الماء من الهواء', 'Shows how water can be harvested from humid air by cooling it below the dew point.'],
+    weather: ['Weather station', 'محطة الطقس', 'Measures temperature, humidity and wind outside the farm.'],
+    house: ['Smart chicken house', 'بيت الدجاج الذكي', 'Solar roof, a fan for cooling, and a motion sensor that switches on a light and siren to scare animals away.'],
+  };
+  const pick = z => {
+    const [t, a, p] = ZONES[z]; $('zt').firstChild.nodeValue = t; $('zta').textContent = a; $('zp').textContent = p;
+    document.querySelectorAll('.tag3d').forEach(e => e.classList.toggle('on', e.dataset.z === z));
+  };
+
+  // ---------------- demo readouts ----------------
+  let tt = 0;
+  const tickRO = () => { tt += 1;
+    $('r-soil').textContent = Math.round(41 + 3 * Math.sin(tt / 4)) + '%';
+    $('r-temp').textContent = (27 + 0.6 * Math.sin(tt / 6)).toFixed(1) + ' °C';
+    $('r-hum').textContent = Math.round(58 + 2 * Math.cos(tt / 5)) + '%';
+    $('r-tank').textContent = Math.round(78 - (tt % 40) / 20) + '%'; };
+  if (!calm) setInterval(tickRO, 2000);
+
+  // ---------------- 3D farm ----------------
+  const canvas = $('scene');
+  try {
+    if (!window.THREE) throw new Error('3D library missing');
+    const T = THREE;
+    const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(36, 1, 0.1, 100);
+    const controls = new T.OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;
+    controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.2; controls.autoRotate = !calm; controls.autoRotateSpeed = 0.55;
+    scene.add(new T.HemisphereLight(0xfff1d6, 0x1f3b26, 0.6));
+    const sun = new T.DirectionalLight(0xffe2b0, 0.75); sun.position.set(6, 11, 5); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9}); scene.add(sun);
+    const mat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .8, metalness: .05}, o));
+    const box = (w, h, d, c, x, y, z, o) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat(c, o)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; };
+    const ball = (r, c, x, y, z) => { const m = new T.Mesh(new T.SphereGeometry(r, 16, 12), mat(c)); m.position.set(x, y, z); m.castShadow = true; scene.add(m); return m; };
+    // board, sand base and road
+    box(12.6, 0.5, 8.6, 0x6e5636, 0, -0.45, 0);
+    box(12, 0.3, 8, 0x3f8a34, 0, -0.05, 0);
+    const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+    const road = rr(11.2, 7.2, 1.3); road.holes.push(rr(9.9, 5.9, 0.7));
+    const rm = new T.Mesh(new T.ShapeGeometry(road, 24), mat(0x1b1e21)); rm.rotation.x = -Math.PI / 2; rm.position.y = 0.11; rm.receiveShadow = true; scene.add(rm);
+    // plots with tomato plants
+    const plot = (x, z) => { box(2.7, 0.28, 1.7, 0x7a4b2a, x, 0.24, z); box(2.84, 0.2, 1.84, 0xc99665, x, 0.17, z);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const px = x - 1 + i * 0.66, pz = z - 0.55 + j * 0.55;
+        ball(0.2, 0x2f7d2a, px, 0.55, pz); ball(0.08, (i + j) % 3 ? 0xe53935 : 0x9ccc65, px + 0.12, 0.6, pz + 0.12); } };
+    plot(-3.3, 1.25); plot(3.3, 1.25);
+    // hydroponics
+    box(2.3, 0.35, 1.4, 0xeef3f4, 0, 0.28, 1.25);
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) ball(0.13, i % 2 ? 0x6fbf4a : 0x58a83a, -0.85 + i * 0.34, 0.55, 0.8 + j * 0.45);
+    // tank + AWH
+    box(0.9, 1.1, 0.9, 0xbfe6f7, -0.65, 0.65, -1.5, {transparent: true, opacity: .45, roughness: .1});
+    box(0.8, 0.6, 0.8, 0x2f8fd0, -0.65, 0.4, -1.5);
+    box(0.9, 0.9, 0.9, 0xdff1fb, 0.65, 0.55, -1.5, {transparent: true, opacity: .4, roughness: .1});
+    box(0.55, 0.5, 0.06, 0xc7ced4, 0.65, 0.6, -1.5, {metalness: .6, roughness: .3});
+    // weather station with spinning cups
+    box(0.12, 1.9, 0.12, 0x2b2f33, -3.4, 1.05, -1.5);
+    box(0.7, 0.05, 0.45, 0x24468a, -3.75, 0.6, -1.5, {metalness: .3});
+    const cups = new T.Group(); cups.position.set(-3.4, 2.05, -1.5); scene.add(cups);
+    for (let k = 0; k < 3; k++) { const a = k * 2.094, arm = new T.Mesh(new T.BoxGeometry(0.5, 0.04, 0.04), mat(0x1d2125)); arm.position.set(Math.cos(a) * .25, 0, Math.sin(a) * .25); arm.rotation.y = -a; cups.add(arm);
+      const c = new T.Mesh(new T.SphereGeometry(0.1, 12, 8), mat(0x1d2125)); c.position.set(Math.cos(a) * .5, 0, Math.sin(a) * .5); cups.add(c); }
+    // chicken house with solar roof
+    box(2.3, 0.95, 1.4, 0xd9a066, 3.3, 0.6, -1.5);
+    const roofShape = new T.Shape(); roofShape.moveTo(-1.35, 0); roofShape.lineTo(0, 0.75); roofShape.lineTo(1.35, 0); roofShape.lineTo(-1.35, 0);
+    const roof = new T.Mesh(new T.ExtrudeGeometry(roofShape, {depth: 1.6, bevelEnabled: false}), mat(0xa8683a)); roof.position.set(3.3, 1.07, -2.3); roof.castShadow = true; scene.add(roof);
+    const panel = new T.Mesh(new T.BoxGeometry(1.25, 0.04, 1.3), mat(0x24468a, {metalness: .5, roughness: .25})); panel.position.set(2.72, 1.47, -1.5); panel.rotation.z = 0.5; scene.add(panel);
+    box(0.4, 0.55, 0.05, 0x6b4425, 3.3, 0.42, -0.79);
+    // Al-Harith on the road
+    const bot = new T.Group(); scene.add(bot);
+    const body = new T.Mesh(new T.BoxGeometry(0.62, 0.28, 0.46), mat(0x2a3138)); body.position.y = 0.32; body.castShadow = true; bot.add(body);
+    const face = new T.Mesh(new T.BoxGeometry(0.02, 0.14, 0.3), mat(0x5fe08a, {emissive: 0x2f9a55, emissiveIntensity: .7})); face.position.set(0.32, 0.36, 0); bot.add(face);
+    const cam = new T.Mesh(new T.BoxGeometry(0.16, 0.2, 0.16), mat(0x3a4148)); cam.position.set(0.18, 0.55, 0); bot.add(cam);
+    for (const [wx, wz] of [[-.2, -.26], [.2, -.26], [-.2, .26], [.2, .26]]) { const w = new T.Mesh(new T.CylinderGeometry(0.11, 0.11, 0.08, 16), mat(0x0d0f11)); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.2, wz); bot.add(w); }
+    // path along the middle of the road: sample a rounded rectangle once, then move along it
+    const pts = [], W = 10.55, H = 6.55, R = 1.0, hw = W / 2 - R, hh = H / 2 - R;
+    for (const [cx, cy, a0] of [[hw, hh, 0], [-hw, hh, Math.PI / 2], [-hw, -hh, Math.PI], [hw, -hh, 1.5 * Math.PI]])
+      for (let k = 0; k <= 12; k++) { const a = a0 + k / 12 * Math.PI / 2; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+    pts.push(pts[0]);
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const per = cum[cum.length - 1];
+    const at = u => { const d = (((u % 1) + 1) % 1) * per; let i = 1; while (cum[i] < d) i++;
+      const f = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
+    let u = 0.5;
+    const placeBot = () => { const [x, y] = at(u), [x2, y2] = at(u + 0.002); bot.position.set(x, 0.11, -y); bot.lookAt(x2, 0.11, -y2); bot.rotateY(-Math.PI / 2); };
+    placeBot();
+    // HTML labels
+    const anchors = {harith: bot, plot1: [-3.3, 1.0, 1.25], plot2: [3.3, 1.0, 1.25], hydro: [0, 0.95, 1.25], tank: [-0.65, 1.45, -1.5], awh: [0.65, 1.25, -1.5], weather: [-3.4, 2.4, -1.5], house: [3.3, 2.05, -1.5]};
+    const hero = document.querySelector('.hero'), tags = {};
+    for (const z in anchors) { const e = document.createElement('button'); e.className = 'tag3d' + (z === 'harith' ? ' on' : ''); e.dataset.z = z;
+      e.textContent = ZONES[z][0].replace(', the scout robot', ''); e.onclick = () => { pick(z); controls.autoRotate = false; }; e.onpointerenter = () => controls.autoRotate = false; hero.appendChild(e); tags[z] = e; }
+    controls.addEventListener('start', () => controls.autoRotate = false);   // the visitor takes over
+    const v = new T.Vector3();
+    const size = () => { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height;
+      const wide = r.width > 900, far = r.width < 600 ? 25 : wide ? 23.5 : 22;
+      const tx = wide ? -4.6 : 0;                                    // wide screens: farm sits on the right, beside the title
+      controls.target.set(tx, 0, wide ? 0.6 : 0); camera.position.set(tx + far * 0.22, far * 0.6, far * 0.72);
+      camera.lookAt(controls.target); camera.updateProjectionMatrix(); };
+    const ro3 = new ResizeObserver(size); ro3.observe(canvas); size();
+    const clock = new T.Clock();
+    const loop = () => { const dt = Math.min(clock.getDelta(), 0.05);
+      if (!calm) { u += dt / 34; placeBot(); cups.rotation.y += dt * 3; }
+      controls.update(); renderer.render(scene, camera);
+      const r = canvas.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      for (const z in anchors) { const a = anchors[z]; if (a.isObject3D) v.set(a.position.x, 0.95, a.position.z); else v.set(a[0], a[1], a[2]);
+        v.project(camera); const t = tags[z]; const x = (v.x + 1) / 2 * r.width + r.left - hr.left, y = (1 - v.y) / 2 * r.height + r.top - hr.top;
+        const half = t.offsetWidth / 2 + 6; t.style.left = Math.min(Math.max(x, half), hr.width - half) + 'px'; t.style.top = y + 'px'; t.style.opacity = v.z < 1 ? 1 : 0; }
+      const boxes = Object.values(tags).map(t => ({t, x: parseFloat(t.style.left), y: parseFloat(t.style.top), w: t.offsetWidth, h: t.offsetHeight})).sort((a, b) => a.y - b.y);
+      for (let i = 0; i < boxes.length; i++) for (let j = 0; j < i; j++) {          // push overlapping labels apart
+        const A = boxes[i], B = boxes[j];
+        if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + 4 && Math.abs(A.y - B.y) < A.h + 3) { A.y = B.y + A.h + 3; A.t.style.top = A.y + 'px'; }
+      }
+      requestAnimationFrame(loop); };
+    loop();
+  } catch (e) {
+    canvas.replaceWith(Object.assign(document.createElement('div'), {className: 'note3d', textContent: 'The 3D farm needs a browser with WebGL.'}));
+    document.querySelector('.hint3d').remove();
+  }
+
+  // ---------------- gallery buttons ----------------
+  const gal = $('gal'), step = d => gal.scrollBy({left: d * Math.min(360, gal.clientWidth * 0.85), behavior: calm ? 'auto' : 'smooth'});
+  $('gprev').onclick = () => step(-1); $('gnext').onclick = () => step(1);
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+  // ---------------- assistant demo (sample readings) ----------------
+  const QA = [
+    ['How is plot 1?', 'Plot 1 soil moisture is 41%, which is good, so it doesn’t need water right now. Al-Harith found 3 ripe tomatoes this morning.'],
+    ['Is the chicken house OK?', 'Yes. It’s 26 °C with 55% humidity, the fan is off and no predators were detected today.'],
+    ['شو حال الحوض الثاني؟', 'رطوبة التربة في الحوض الثاني 34٪، شوي قليلة بس بعدها زينة. المضخة على الوضع التلقائي.'],
+    ['شو الجو اليوم؟', 'الحرارة 27 درجة والرطوبة 58٪، والهوا خفيف. يوم زين للزرع.'],
+    ['Any alerts?', 'One: plant 4 in Plot 2 looks damaged. Please remove it so it doesn’t spread.'],
+    ['How is the AWH?', 'Humidity is 58% and the dew point is about 18 °C, so conditions for harvesting water from the air are fair.'],
+  ];
+  const chat = $('chat');
+  const add = (t, who) => { const d = document.createElement('div'); d.className = 'msg ' + who; d.dir = 'auto'; d.textContent = t; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; };
+  const reply = q => { const n = q.trim().toLowerCase(); const ar = /[؀-ۿ]/.test(q);
+    const hit = QA.find(([k]) => k.toLowerCase() === n) || QA.find(([k]) => {
+      const keys = {0: ['plot 1', 'plot one', 'الأول', 'الاول'], 1: ['chicken', 'animal', 'دجاج', 'حيوان', 'دياي'], 2: ['plot 2', 'plot two', 'الثاني'], 3: ['weather', 'temperature', 'جو', 'حرار', 'طقس'], 4: ['alert', 'problem', 'تنبيه', 'مشكل'], 5: ['awh', 'water from', 'air', 'هوا']};
+      return (keys[QA.findIndex(x => x[0] === k)] || []).some(w => n.includes(w)); });
+    return hit ? hit[1] : ar ? 'في هذا العرض أقدر أجاوب عن الحوض الأول والثاني، الجو، بيت الدجاج، جهاز الماي من الهوا والتنبيهات.' : 'In this demo I can answer about Plot 1, Plot 2, the weather, the chicken house, the AWH and alerts.'; };
+  const ask = q => { if (!q.trim()) return; add(q, 'u'); const t = add('…', 'a'); setTimeout(() => { t.textContent = reply(q); chat.scrollTop = chat.scrollHeight; }, calm ? 0 : 650); };
+  add(QA[0][0], 'u'); add(QA[0][1], 'a'); add(QA[1][0], 'u'); add(QA[1][1], 'a');
+  $('sugg').innerHTML = QA.slice(2).map(([q]) => `<button type="button" dir="auto">${q}</button>`).join('');
+  $('sugg').querySelectorAll('button').forEach(b => b.onclick = () => ask(b.textContent));
+  $('askf').addEventListener('submit', e => { e.preventDefault(); ask($('askq').value); $('askq').value = ''; });
+}
+</script>
+</body>
+</html>
