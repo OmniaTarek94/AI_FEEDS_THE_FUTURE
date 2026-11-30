@@ -1,212 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Feeds the Future</title>
 <meta name="description" content="A student-built AI smart farm for UAE homes: six connected systems, Al-Harith the scout robot and a bilingual voice assistant. Dubai Schools Al Khawaneej.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Readex+Pro:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a confident student-startup site for judges, families and investors
-   IDEA the prototype farm board itself, lifted into 3D at dusk over the desert
-   PICTURE a live 3D model of the farm you can drag, Al-Harith driving its black road, zones labelled
-   COLOUR desert night green ground, sand, leaf green; UAE red only for alerts and the flag
-   TYPE Outfit for display, Readex Pro for text and Arabic
-   LAYOUT full-bleed 3D hero with the title in its upper-left sky; phone: title, model, readouts */
-:root{color-scheme:dark;--bg:#07130c;--panel:#0e2216;--panel2:#132c1d;--ink:#eef6ef;--mute:#a9c2b0;--sand:#e9c995;--leaf:#8be36f;--red:#e4002b;--line:#21402c;--blue:#6cc6ff}
+/* VOICE a confident student-startup site for judges, families and investors
+   COLOUR deep forest green, warm gold accent, cream light sections; UAE red only for alerts and the flag
+   TYPE Playfair Display for headings, Inter for text, JetBrains Mono for small labels, Readex Pro for Arabic
+   MOTION sections fade up on scroll, cards lift on hover, numbers count up, journey line fills as you scroll */
+:root{color-scheme:dark;--bg:#0c1712;--bg2:#0f1d16;--panel:#13241b;--panel2:#182d22;--ink:#f3efe4;--mute:#a9b7ab;--gold:#d8b35c;--gold2:#ecd08a;--leaf:#8fcf6a;--line:#ffffff17;--cream:#f5f1e8;--dk:#14261c;--red:#e4002b;--blue:#6cc6ff;--sand:#e9c995;
+  --serif:"Playfair Display",Georgia,serif;--sans:Inter,"Readex Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Outfit,"Readex Pro",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h2 em{font-style:normal;color:var(--leaf)}
-h3{font-size:21px}
-.ar{display:block;font:500 .5em "Readex Pro",sans-serif;color:var(--mute);letter-spacing:0;margin-top:8px}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+::selection{background:var(--gold);color:var(--dk)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.06;letter-spacing:-.012em;text-wrap:balance;margin:0}
+h3{font:600 19px/1.25 var(--sans);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h2 em{font-style:italic;color:var(--gold)}
+.ar{display:block;font:500 .42em "Readex Pro",sans-serif;color:var(--mute);letter-spacing:0;margin-top:14px}
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+.eyebrow::after{content:"";height:1px;width:56px;background:currentColor;opacity:.5}
+.band{padding-block:clamp(64px,9vw,132px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:17.5px;color:var(--mute);max-width:60ch;margin:16px 0 0}
-nav{position:fixed;inset:0 0 auto;z-index:30;background:#07130ccc;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
-nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;font:700 17px Outfit,sans-serif;text-decoration:none;flex:none}
-.brand img{width:38px;height:38px;border-radius:50%;background:#fff}
+.lead{font-size:18px;color:var(--mute);max-width:58ch;margin:20px 0 0}
+.shead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.shead .lead{margin:0 0 6px}
+@media(max-width:860px){.shead{grid-template-columns:1fr}}
+.small{font-size:13.5px;color:var(--mute);margin-top:14px}
+/* light sections */
+.light{background:var(--cream);color:var(--dk);color-scheme:light}
+.light h2 em{color:#9c7626}.light .eyebrow{color:#8a6a22}
+.light .lead,.light .ar,.light .small{color:#56655a}
+/* progress + nav */
+#prog{position:fixed;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(0);z-index:40}
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent;background:linear-gradient(180deg,#0c1712cc,#0c171200)}
+nav.scrolled{background:#0c1712e8;backdrop-filter:blur(12px);border-bottom-color:#ffffff14}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);max-width:1400px}
+.brand{display:flex;align-items:center;gap:12px;font:600 19px var(--serif);text-decoration:none;flex:none}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff;transition:transform .5s}
+.brand:hover img{transform:rotate(-12deg) scale(1.05)}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.links a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center;color:#d6e6da}
-.links a:hover,.links a:focus-visible{background:#ffffff14;outline:none}
+.links a{flex:none;text-decoration:none;font:500 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:10px 11px;min-height:44px;display:flex;align-items:center;color:#d8d3c4;position:relative;transition:color .25s}
+.links a::after{content:"";position:absolute;left:11px;right:11px;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover,.links a:focus-visible,.links a.act{color:var(--gold);outline:none}
+.links a:hover::after,.links a.act::after{transform:scaleX(1)}
 @media(max-width:760px){.brand span{display:none}}
 /* hero + 3D */
-.hero{position:relative;overflow:hidden;min-height:min(100svh,900px);display:grid;background:radial-gradient(120% 80% at 70% 10%,#2a4a2f 0%,#10261a 45%,#07130c 80%)}
-.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,#3b2c18 70%,#2a1f11);opacity:.55;pointer-events:none}
+.hero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:grid;background:radial-gradient(120% 80% at 70% 10%,#294a30 0%,#11271b 45%,#0c1712 80%)}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,#3b2c18 70%,#2a1f11);opacity:.5;pointer-events:none}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #scene:active{cursor:grabbing}
-.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:min(760px,62%);background:linear-gradient(90deg,#07130cf2 0%,#07130cb0 60%,transparent);pointer-events:none;z-index:1}
-.hcopy{position:relative;z-index:2;align-self:start;padding:110px max(5vw,16px) 0;max-width:640px;pointer-events:none}
-.hcopy h1{font-size:clamp(44px,6.4vw,84px)}
-.hcopy h1 b{color:var(--leaf)}
-.hcopy p{font-size:clamp(17px,1.6vw,20px);color:#d5e6d9;margin:16px 0 0;max-width:42ch}
-.trip{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:15px;color:#d5e6d9}
-.flag{width:54px;height:27px;border-radius:3px;box-shadow:0 0 0 2px #fff;flex:none}
-.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;pointer-events:auto}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font:600 16px Outfit,sans-serif;text-decoration:none;border:1px solid #ffffff33}
-.btn.main{background:var(--leaf);color:#07130c;border:0}
-.readouts{position:absolute;z-index:2;left:max(5vw,16px);bottom:28px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 32px)}
-.ro{background:#0b1d12d9;border:1px solid #ffffff1f;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
-.ro small{display:block;color:var(--mute);font-size:12.5px}
-.ro b{font:700 22px Outfit,sans-serif;white-space:nowrap}
-.ro.note{font-size:12.5px;color:var(--mute);align-self:flex-end;background:transparent;border:0;padding:0 4px 4px}
-.hint3d{position:absolute;z-index:2;right:max(5vw,16px);bottom:30px;font-size:13.5px;color:#d5e6d9;background:#0b1d12cc;border-radius:20px;padding:8px 14px}
-.tag3d{position:absolute;z-index:3;transform:translate(-50%,-100%);font:600 13px "Readex Pro",sans-serif;background:#fffffff0;color:#10261a;border-radius:16px;padding:5px 11px;white-space:nowrap;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 12px #0005;transition:opacity .2s}
-.tag3d.on{border-color:var(--red);background:#fff7dc}
-.zinfo{position:absolute;z-index:4;right:max(5vw,16px);top:96px;width:min(340px,calc(100% - 32px));background:#0b1d12f0;border:1px solid #ffffff22;border-radius:18px;padding:18px 18px 16px;backdrop-filter:blur(8px)}
-.zinfo h3{font-size:20px}.zinfo p{margin:8px 0 0;color:#d5e6d9;font-size:15px}
-.zinfo .ar{font-size:14px}
-@media(max-width:600px){.tag3d{font-size:11.5px;padding:3px 8px}}
-@media(max-width:860px){.hero::after{display:none}.hero{min-height:auto;grid-template-rows:auto 400px auto}.hcopy{padding-top:92px}#scene{position:relative;grid-row:2;height:400px}.readouts,.hint3d{position:static;grid-row:3;margin:0 16px}.readouts{margin-top:-8px}.hint3d{display:none}.zinfo{position:relative;grid-row:4;right:auto;top:auto;margin:14px 16px 26px;width:auto}}
+.hero::after{content:"";position:absolute;inset:0 auto 0 0;width:min(820px,64%);background:linear-gradient(90deg,#0c1712f5 0%,#0c1712c0 58%,transparent);pointer-events:none;z-index:1}
+.hcopy{position:relative;z-index:2;align-self:center;padding:120px max(5vw,16px) 64px;max-width:720px;pointer-events:none}
+.trip{display:inline-flex;align-items:center;gap:12px;font:500 11.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid #d8b35c55;border-radius:999px;padding:9px 18px 9px 10px;background:#0c171299;margin-bottom:28px}
+.flag{width:38px;height:19px;border-radius:3px;box-shadow:0 0 0 1.5px #fff;flex:none}
+.hcopy h1{font-size:clamp(46px,6.4vw,92px)}
+.hcopy h1 b{font-style:italic;font-weight:500;color:var(--gold)}
+.hcopy p{font-size:clamp(17px,1.5vw,20px);color:#d8dccf;margin:24px 0 0;max-width:44ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 28px;border-radius:999px;font:500 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid #ffffff40;color:var(--ink);transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.btn:hover{background:#ffffff14;transform:translateY(-2px)}
+.btn.main{background:var(--gold);color:var(--dk);border:0;box-shadow:0 10px 30px #d8b35c33}
+.btn.main:hover{background:var(--gold2);box-shadow:0 14px 40px #d8b35c55}
+.btn .arw{display:inline-block;transition:transform .3s}
+.btn:hover .arw{transform:translate(3px,-3px)}
+.readouts{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px;pointer-events:auto}
+.ro{background:#0c1712cc;border:1px solid #ffffff1f;border-radius:16px;padding:10px 16px;backdrop-filter:blur(6px);transition:border-color .3s,transform .3s}
+.ro:hover{border-color:#d8b35c88;transform:translateY(-2px)}
+.ro small{display:block;color:var(--mute);font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.ro b{font:600 22px var(--sans);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ro.note{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);align-self:flex-end;background:transparent;border:0;padding:0 4px 6px;backdrop-filter:none}
+.hint3d{position:absolute;z-index:2;right:max(5vw,16px);bottom:30px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#d8dccf;background:#0c1712cc;border:1px solid #ffffff1f;border-radius:20px;padding:9px 16px}
+.cue{position:absolute;z-index:2;left:50%;bottom:0;width:1px;height:72px;background:#ffffff26;overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+.tag3d{position:absolute;z-index:3;transform:translate(-50%,-100%);font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;background:#0c1712e0;color:var(--ink);border:1px solid #ffffff30;border-radius:999px;padding:6px 12px 6px 24px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px #0006;transition:opacity .2s,border-color .25s,color .25s}
+.tag3d::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold)}
+.tag3d:hover{border-color:var(--gold)}
+.tag3d.on{border-color:var(--gold);color:var(--gold)}
+.tag3d.on::before{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d8b35caa}100%{box-shadow:0 0 0 9px #d8b35c00}}
+.zinfo{position:absolute;z-index:4;right:max(5vw,16px);top:104px;width:min(340px,calc(100% - 32px));background:#0c1712ee;border:1px solid #ffffff22;border-top:2px solid var(--gold);border-radius:18px;padding:20px 20px 18px;backdrop-filter:blur(8px)}
+.zinfo h3{font:500 22px/1.2 var(--serif)}.zinfo p{margin:10px 0 0;color:#d8dccf;font-size:15px}
+.zinfo .ar{font-size:14px;margin-top:6px}
+@media(max-width:600px){.tag3d{font-size:9.5px;padding:4px 9px 4px 20px}.tag3d::before{left:8px;width:6px;height:6px;margin-top:-3px}}
+@media(max-width:860px){.hero::after,.cue{display:none}.hero{min-height:auto;grid-template-rows:auto 400px auto}.hcopy{padding:100px 16px 8px}#scene{position:relative;grid-row:2;height:400px}.hint3d{display:none}.zinfo{position:relative;grid-row:3;right:auto;top:auto;margin:14px 16px 30px;width:auto}}
 /* robot */
-.robot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.rfig{background:linear-gradient(160deg,#173723,#0c1f14);border-radius:24px;aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid var(--line)}
+.robot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.rfig{background:linear-gradient(160deg,#173723,#0c1f14);border-radius:24px;aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #0006}
 .rfig svg{position:absolute;inset:0;width:100%;height:100%}
-.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.cl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.cl i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 8px}
-.cl b{font:700 18px Outfit,sans-serif;display:block}.cl span{font-size:13.5px;color:var(--mute)}
-.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
-.ticks li{padding-left:28px;position:relative;color:#d5e6d9}
-.ticks li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:7px;border-left:3px solid var(--leaf);border-bottom:3px solid var(--leaf);transform:rotate(-45deg)}
+.rfig .beam{animation:beam 3s ease-in-out infinite;transform-origin:206px 168px}
+@keyframes beam{50%{opacity:.05}}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.cl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;transition:transform .3s,border-color .3s}
+.cl:hover{transform:translateY(-4px);border-color:#d8b35c66}
+.cl i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 10px}
+.cl b{font:600 17px var(--sans);display:block}.cl span{font-size:13.5px;color:var(--mute)}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative;color:#d8dccf}
+.ticks li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
 @media(max-width:860px){.robot{grid-template-columns:1fr}}
-/* challenge */
-.ch{background:#1c150b}
-.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:34px;background:#3a2c17;border-radius:20px;overflow:hidden}
-.c1{background:#22190d;padding:24px}
-.c1 b{font:800 clamp(34px,4vw,54px) Outfit,sans-serif;color:var(--sand);display:block;line-height:1;white-space:nowrap}
-.c1 b.w{font-size:clamp(26px,2.6vw,34px);white-space:normal;padding-block:8px}
-.c1 p{margin:12px 0 0;color:#d9c7a6}
+/* challenge (light) */
+.chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.c1{background:#fffdf8;border:1px solid #e4dccb;border-radius:20px;padding:28px 24px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.c1:hover{transform:translateY(-6px);box-shadow:0 22px 50px #14261c1f;border-color:#c9a75a}
+.c1 b{font:500 clamp(36px,4vw,56px)/1 var(--serif);color:var(--dk);display:block;white-space:nowrap}
+.c1 b.w{font-size:clamp(28px,2.6vw,36px);white-space:normal;padding-block:6px}
+.c1 p{margin:14px 0 0;color:#4f5e53}
+.c1::before{content:"";display:block;width:32px;height:2px;background:#c9a75a;margin-bottom:22px}
 @media(max-width:900px){.chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.chs{grid-template-columns:1fr}}
+/* glow follow on cards */
+.glow{position:relative;isolation:isolate}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),#d8b35c1f,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+.glow:hover::after{opacity:1}
 /* systems */
-.syss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
-.sy{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.sy .art{height:150px;background:linear-gradient(160deg,#1b3d27,#0f2618);position:relative}
-.sy .art svg{position:absolute;inset:0;width:100%;height:100%}
-.sy .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.sy .no{font-size:13px;color:var(--mute)}
-.sy .no b{color:#07130c;background:var(--leaf);border-radius:8px;padding:1px 8px;margin-left:6px;font-weight:600}
-.sy p{margin:0;color:#c9dccf;font-size:15px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.pills span{font-size:12.5px;border:1px solid #ffffff26;border-radius:20px;padding:3px 10px;color:#d5e6d9}
+.syss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
+.sy{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,border-color .4s,box-shadow .4s}
+.sy:hover{transform:translateY(-8px);border-color:#d8b35c70;box-shadow:0 26px 60px #0007}
+.sy .art{height:160px;background:linear-gradient(160deg,#1b3d27,#0f2618);position:relative;overflow:hidden}
+.sy .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.sy:hover .art svg{transform:scale(1.07)}
+.sy .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sy .no{font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.sy .no b{color:var(--dk);background:var(--gold);border-radius:999px;padding:2px 9px;margin-left:8px;font-weight:600;letter-spacing:.12em}
+.sy h3{font:500 23px/1.2 var(--serif)}
+.sy p{margin:0;color:#c3cdc3;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.pills span{font-size:12.5px;border:1px solid #ffffff26;border-radius:20px;padding:3px 11px;color:#d8dccf;transition:border-color .3s}
+.sy:hover .pills span{border-color:#d8b35c55}
 @media(max-width:980px){.syss{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.syss{grid-template-columns:1fr}}
 /* loop */
-.loop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.loop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
 .lfig{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
 .lfig svg{position:absolute;inset:0;width:100%;height:100%}
+.lfig .spin{transform-origin:260px 260px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .steps{display:grid;gap:12px}
-.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.step i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:700 18px Outfit,sans-serif;font-style:normal;color:#07130c}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateX(6px);border-color:#d8b35c66}
+.step i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:600 18px var(--sans);font-style:normal;color:var(--dk)}
 .step p{margin:4px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:860px){.loop{grid-template-columns:1fr}}
 /* impact */
-.imp{background:linear-gradient(180deg,#0e2216,#07130c)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
-.stat{border-top:3px solid var(--leaf);padding-top:16px}
-.stat b{font:800 clamp(40px,5vw,64px) Outfit,sans-serif;display:block;line-height:1;white-space:nowrap}
-.stat p{margin:10px 0 0;color:var(--mute)}
+.imp{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:52px}
+.stat{border-top:1px solid #d8b35c66;padding-top:22px;position:relative}
+.stat::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width 1.2s .2s}
+.stat.in::before{width:100%}
+.stat b{font:500 clamp(46px,5.6vw,76px)/1 var(--serif);display:block;white-space:nowrap;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat p{margin:14px 0 0;color:var(--mute)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* gallery */
+/* build gallery */
 .galhead{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
-.galhead .nav2{margin-left:auto;display:flex;gap:8px}
-.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
-.nav2 button:focus-visible{outline:2px solid var(--leaf)}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:10px;scrollbar-width:thin}
+.galhead .nav2{margin-left:auto;display:flex;gap:10px}
+.nav2 button{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.nav2 button:hover{background:var(--gold);color:var(--dk);border-color:var(--gold)}
+.nav2 button:focus-visible{outline:2px solid var(--gold)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#d8b35c55 transparent}
 .gal figure{flex:0 0 min(340px,80vw);margin:0;scroll-snap-align:start;background:var(--panel);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .gal figure.wide{flex-basis:min(620px,88vw)}
-.gal img{width:100%;height:420px;object-fit:cover}
-.gal figcaption{padding:12px 16px 16px;font-size:15px}.gal figcaption b{display:block;font:600 17px Outfit,sans-serif}
+.gal .im{overflow:hidden}
+.gal img{width:100%;height:420px;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{padding:14px 18px 18px;font-size:15px}.gal figcaption b{display:block;font:500 20px var(--serif)}
 .gal figcaption span{color:var(--mute)}
 @media(max-width:600px){.gal img{height:340px}}
+/* journey */
+.jrny{position:relative;margin-top:64px;display:grid;gap:72px}
+.jrny .rail{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#ffffff1f;transform:translateX(-50%)}
+.jrny .rail i{position:absolute;inset:0 0 auto;height:calc(var(--p,0) * 100%);background:linear-gradient(var(--gold2),var(--gold))}
+.jst{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center}
+.jst figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #0007;aspect-ratio:4/3;cursor:zoom-in}
+.jst figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.jst figure:hover img{transform:scale(1.05)}
+.jst .dot{justify-self:center;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);position:relative;z-index:1;transition:background .4s,box-shadow .4s}
+.jst.in .dot{background:var(--gold);box-shadow:0 0 0 8px #d8b35c22}
+.jst .txt{padding:0 8px}
+.jst .num{font:500 clamp(64px,7vw,104px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px #d8b35c99;display:block}
+.jst h3{font:500 clamp(26px,2.6vw,34px)/1.15 var(--serif);margin-top:8px}
+.jst p{color:var(--mute);margin:12px 0 0;max-width:40ch}
+.jst:nth-child(odd of .jst) figure{grid-column:3;grid-row:1}
+.jst:nth-child(odd of .jst) .dot{grid-column:2;grid-row:1}
+.jst:nth-child(odd of .jst) .txt{grid-column:1;grid-row:1;text-align:right}
+.jst:nth-child(odd of .jst) .txt p{margin-left:auto}
+@media(max-width:860px){.jrny{gap:48px}.jrny .rail{left:9px;transform:none}.jst,.jst:nth-child(odd of .jst){grid-template-columns:18px minmax(0,1fr);gap:0 22px;align-items:start}
+  .jst .dot,.jst:nth-child(odd of .jst) .dot{grid-column:1;grid-row:1;margin-top:10px}
+  .jst .txt,.jst:nth-child(odd of .jst) .txt{grid-column:2;grid-row:1;text-align:left;padding:0}
+  .jst:nth-child(odd of .jst) .txt p{margin-left:0}
+  .jst figure,.jst:nth-child(odd of .jst) figure{grid-column:2;grid-row:2;margin-top:18px}}
 /* assistant */
-.asst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
-.phone{width:min(360px,100%);background:#0b1a11;border:10px solid #1d2a22;border-radius:42px;box-shadow:0 30px 70px #0008;overflow:hidden;justify-self:center}
+.asst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
+.phone{width:min(360px,100%);background:#0b1a11;border:10px solid #1d2a22;border-radius:42px;box-shadow:0 40px 90px #000a,0 0 0 1px #d8b35c33;overflow:hidden;justify-self:center;transition:transform .5s}
+.phone:hover{transform:translateY(-6px) rotate(-1deg)}
 .ph-top{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#11281a;border-bottom:1px solid #ffffff14}
 .ph-top img{width:36px;height:36px;border-radius:50%;background:#fff}
-.ph-top b{font:600 16px Outfit,sans-serif;display:block}.ph-top small{color:var(--mute);font-size:12.5px}
-.live{margin-left:auto;font-size:12px;font-weight:600;color:#07130c;background:var(--leaf);border-radius:10px;padding:2px 8px}
+.ph-top b{font:600 16px var(--sans);display:block}.ph-top small{color:var(--mute);font-size:12.5px}
+.live{margin-left:auto;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dk);background:var(--gold);border-radius:10px;padding:3px 8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px}
 .tile{background:#132c1d;border-radius:12px;padding:8px 10px}
-.tile small{display:block;color:var(--mute);font-size:12px}.tile b{font:700 17px Outfit,sans-serif;white-space:nowrap}
+.tile small{display:block;color:var(--mute);font-size:12px}.tile b{font:600 17px var(--sans);white-space:nowrap}
 .chat{height:300px;overflow-y:auto;padding:6px 12px 10px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.45}
-.msg.u{align-self:flex-end;background:var(--leaf);color:#07130c;border-bottom-right-radius:4px}
+.msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.45;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.u{align-self:flex-end;background:var(--gold);color:var(--dk);border-bottom-right-radius:4px}
 .msg.a{align-self:flex-start;background:#1a3626;border-bottom-left-radius:4px}
 .sugg{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 12px;scrollbar-width:none}
-.sugg button{flex:none;font:500 13px "Readex Pro",sans-serif;background:#132c1d;color:var(--ink);border:1px solid #ffffff22;border-radius:16px;padding:8px 12px;cursor:pointer;min-height:38px}
+.sugg button{flex:none;font:500 13px "Readex Pro",sans-serif;background:#132c1d;color:var(--ink);border:1px solid #ffffff22;border-radius:16px;padding:8px 12px;cursor:pointer;min-height:38px;transition:border-color .25s}
+.sugg button:hover{border-color:var(--gold)}
 .ph-in{display:flex;gap:6px;padding:10px 12px 14px;border-top:1px solid #ffffff14}
 .ph-in input{flex:1;font:16px "Readex Pro",sans-serif;background:#132c1d;border:1px solid #ffffff22;border-radius:14px;color:var(--ink);padding:10px 12px}
-.ph-in button{border:0;border-radius:14px;background:var(--leaf);color:#07130c;font:600 15px Outfit,sans-serif;padding:0 16px;cursor:pointer}
-.small{font-size:13.5px;color:var(--mute);margin-top:12px}
+.ph-in input:focus{outline:none;border-color:var(--gold)}
+.ph-in button{border:0;border-radius:14px;background:var(--gold);color:var(--dk);font:600 14px var(--sans);padding:0 16px;cursor:pointer}
 @media(max-width:900px){.asst{grid-template-columns:1fr}}
 /* dashboard */
-.dash{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px;align-items:center}
-.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px #0007}
-.feat{display:grid;gap:10px;margin-top:20px}
-.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.feat b{font:600 16px Outfit,sans-serif}.feat span{display:block;color:var(--mute);font-size:14.5px}
+.dash{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
+.shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px #0008;transition:transform .5s}
+.shot:hover{transform:perspective(1200px) rotateY(3deg) translateY(-4px)}
+.feat{display:grid;gap:10px;margin-top:24px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:14px;padding:14px 18px;transition:transform .3s}
+.feat div:hover{transform:translateX(6px)}
+.feat b{font:600 16px var(--sans)}.feat span{display:block;color:var(--mute);font-size:14.5px}
 @media(max-width:900px){.dash{grid-template-columns:1fr}}
-/* business */
-.biz{background:var(--panel)}
-.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
-.pk{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px}
-.pk.adv{border:2px solid var(--leaf)}
-.pk .price{font:800 clamp(30px,3.4vw,42px) Outfit,sans-serif;white-space:nowrap;margin-top:6px}
-.pk ul{padding-left:18px;margin:12px 0 0;color:#d5e6d9}.pk li{margin:4px 0}
-.scroll{overflow-x:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--bg);border-radius:14px;overflow:hidden}
-th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+/* business (light) */
+.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.pk{background:#fffdf8;border:1px solid #e4dccb;border-radius:22px;padding:28px;transition:transform .35s,box-shadow .35s}
+.pk:hover{transform:translateY(-6px);box-shadow:0 24px 50px #14261c1f}
+.pk.adv{border:2px solid #c9a75a;background:linear-gradient(160deg,#fffdf8,#f8efd9)}
+.pk h3{font:500 12px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#8a6a22}
+.pk .price{font:500 clamp(34px,3.8vw,50px)/1.1 var(--serif);white-space:nowrap;margin-top:10px;color:var(--dk)}
+.pk ul{padding-left:18px;margin:16px 0 0;color:#34443a}.pk li{margin:5px 0}
+.pk li::marker{color:#c9a75a}
+.scroll{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fffdf8;border-radius:16px;overflow:hidden;border:1px solid #e4dccb}
+th,td{padding:14px 16px;border-bottom:1px solid #ece5d6;text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
-thead th{color:var(--leaf);font-weight:600}
+thead th{color:#8a6a22;font:500 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+tbody tr{transition:background .2s}tbody tr:hover{background:#f6eedb}
 @media(max-width:700px){.packs{grid-template-columns:1fr}}
-/* team + footer */
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.tm{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 22px Outfit,sans-serif;color:#07130c}
-.tm h3{margin-top:12px}.tm p{margin:4px 0 0;color:var(--mute)}
-.made{margin-top:18px;padding:16px 20px;border-radius:16px;border:1px dashed #ffffff33;color:#d5e6d9;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:800px){.team{grid-template-columns:1fr}}
-footer{background:#040b07}
+/* team */
+.teamtop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;margin-top:48px;align-items:stretch}
+.hero-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:360px;cursor:zoom-in}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1s}
+.hero-photo:hover img{transform:scale(1.04)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0c1712d9)}
+.hero-photo figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:18px;font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.team{display:grid;gap:14px}
+.tm{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px;align-items:center;transition:transform .35s,border-color .35s}
+.tm:hover{transform:translateX(6px);border-color:#d8b35c70}
+.av{grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:500 24px var(--serif);color:var(--dk)}
+.tm h3{font:500 22px/1.2 var(--serif)}.tm p{margin:0;color:var(--mute);font-size:14.5px}
+.made{margin-top:24px;padding:18px 22px;border-radius:18px;border:1px dashed #d8b35c66;color:#d8dccf;display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between}
+.made b{color:var(--gold);font-weight:600}
+@media(max-width:860px){.teamtop{grid-template-columns:1fr}.hero-photo{min-height:0;aspect-ratio:16/10}}
+.road{margin-top:72px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);grid-auto-flow:dense;gap:16px;margin-top:8px}
+.mosaic figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in;grid-row:span 2}
+.mosaic figure.l{grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .5s;filter:saturate(.92)}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}}
+.mosaic figure:hover img{transform:scale(1.04);filter:saturate(1.05)}
+.mosaic figure::after{content:"+";position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#0c1712cc;color:var(--gold);display:grid;place-items:center;font:400 22px var(--sans);opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s}
+.mosaic figure:hover::after{opacity:1;transform:none}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#050b08f2;display:grid;place-items:center;padding:56px 72px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:calc(100svh - 112px);border-radius:14px;box-shadow:0 30px 80px #000;transform:scale(.96);transition:transform .35s}
+.lb.open img{transform:none}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff40;background:#0c1712cc;color:var(--ink);font-size:22px;cursor:pointer;transition:background .25s,color .25s}
+.lb button:hover{background:var(--gold);color:var(--dk)}
+.lb .x{top:18px;right:18px}.lb .p{left:14px;top:50%;margin-top:-26px}.lb .n{right:14px;top:50%;margin-top:-26px}
+@media(max-width:600px){.lb{padding:72px 10px}.lb .p,.lb .n{top:auto;bottom:14px;margin:0}.lb .p{left:calc(50% - 62px)}.lb .n{right:calc(50% - 62px)}}
+/* footer */
+footer{background:#060d09;border-top:1px solid #d8b35c33}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .logos{display:flex;gap:14px;align-items:center}
 .logos .p{width:62px;height:62px;border-radius:50%;background:#fff}
 .logos .s{background:#fff;border-radius:12px;padding:6px 12px}.logos .s img{height:48px;width:auto}
 footer p{margin:0;font-size:14px;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* scroll reveal (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
+<div id="prog" aria-hidden="true"></div>
+<nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><img src="logo.png" alt="AI Feeds the Future logo"><span>AI Feeds the Future</span></a>
-  <div class="links"><a href="#al-harith">Al-Harith</a><a href="#challenge">Challenge</a><a href="#systems">Systems</a><a href="#impact">Impact</a><a href="#build">The build</a><a href="#assistant">Assistant</a><a href="#business">Business</a><a href="#team">Team</a></div>
+  <div class="links"><a href="#al-harith">Al-Harith</a><a href="#challenge">Challenge</a><a href="#systems">Systems</a><a href="#impact">Impact</a><a href="#build">The build</a><a href="#journey">Journey</a><a href="#assistant">Assistant</a><a href="#business">Business</a><a href="#team">Team</a></div>
 </div></nav>
 
 <header class="hero" id="top">
   <canvas id="scene" aria-label="3D model of the AI Feeds the Future prototype farm. Drag to rotate."></canvas>
   <div class="hcopy">
-    <h1>Growing food where <b>the desert</b> says no.</h1>
-    <p>Six smart systems and one scout robot help UAE homes grow more food with less water, built by three students at Dubai Schools Al Khawaneej.</p>
     <div class="trip"><svg class="flag" viewBox="0 0 12 6" role="img" aria-label="Flag of the United Arab Emirates"><rect width="12" height="2" fill="#00732F"/><rect width="12" height="2" y="2" fill="#fff"/><rect width="12" height="2" y="4" fill="#000"/><rect width="3" height="6" fill="#FF0000"/></svg>
       <span>Representing the UAE in Rome · 30 Nov – 4 Dec 2026</span></div>
-    <div class="ctas"><a class="btn main" href="#systems">Explore the systems</a><a class="btn" href="#assistant">Talk to Al-Harith</a></div>
-  </div>
-  <div class="zinfo" id="zinfo" aria-live="polite"><h3 id="zt">Al-Harith, the scout robot<span class="ar" id="zta">الحارث</span></h3><p id="zp">Drives the black line around the farm and checks every plant with its camera. Tap a label on the farm to explore each zone.</p></div>
-  <div class="readouts" id="readouts">
+    <h1>Growing food where <b>the desert</b> says no.</h1>
+    <p>Six smart systems and one scout robot help UAE homes grow more food with less water, built by three students at Dubai Schools Al Khawaneej.</p>
+    <div class="ctas"><a class="btn main" href="#systems">Explore the systems <span class="arw" aria-hidden="true">↗</span></a><a class="btn" href="#assistant">Talk to Al-Harith</a></div>
+    <div class="readouts" id="readouts">
     <div class="ro"><small>Soil moisture</small><b id="r-soil">41%</b></div>
     <div class="ro"><small>Air temperature</small><b id="r-temp">27 °C</b></div>
     <div class="ro"><small>Humidity</small><b id="r-hum">58%</b></div>
     <div class="ro"><small>Tank</small><b id="r-tank">78%</b></div>
     <div class="ro note">Demo readings</div>
+    </div>
   </div>
+  <div class="zinfo" id="zinfo" aria-live="polite"><h3 id="zt">Al-Harith, the scout robot<span class="ar" id="zta">الحارث</span></h3><p id="zp">Drives the black line around the farm and checks every plant with its camera. Tap a label on the farm to explore each zone.</p></div>
   <div class="hint3d">Drag to rotate the farm</div>
+  <div class="cue" aria-hidden="true"></div>
 </header>
 
 <section class="band" id="al-harith"><div class="wrap robot">
@@ -215,7 +326,7 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
     <rect x="0" y="262" width="480" height="98" fill="#24402c"/><rect x="0" y="282" width="480" height="30" fill="#14171a"/>
     <g transform="translate(330 140)"><rect x="-5" y="40" width="10" height="90" fill="#3d6b2f"/><circle cx="-30" cy="40" r="34" fill="#2f7d2a"/><circle cx="24" cy="26" r="30" fill="#3a9433"/><circle cx="0" cy="-4" r="30" fill="#2f7d2a"/>
       <circle cx="-26" cy="58" r="17" fill="#e53935"/><circle cx="22" cy="52" r="15" fill="#9ccc65"/><circle cx="6" cy="18" r="13" fill="#e53935"/></g>
-    <path d="M206 168 L300 120 L300 210 Z" fill="#8be36f" opacity=".18"/>
+    <path class="beam" d="M206 168 L300 120 L300 210 Z" fill="#d8b35c" opacity=".22"/>
     <g transform="translate(90 170)"><ellipse cx="80" cy="128" rx="96" ry="10" fill="#0006"/>
       <rect x="0" y="40" width="170" height="70" rx="18" fill="url(#rb)"/><rect x="18" y="52" width="80" height="42" rx="8" fill="#5fe08a"/>
       <circle cx="42" cy="73" r="7" fill="#0b4d2c"/><circle cx="74" cy="73" r="7" fill="#0b4d2c"/>
@@ -225,15 +336,15 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
     <g font-family="Readex Pro,sans-serif" font-size="15" fill="#eef6ef"><text x="232" y="96">camera</text><path d="M228 100 L222 132" stroke="#eef6ef" stroke-width="1.5"/></g>
   </svg></div>
   <div>
-    <h2>Meet <em>Al-Harith</em>, the robot that checks every crop.<span class="ar">تعرّف على الحارث</span></h2>
+    <p class="eyebrow">01 — The robot</p><h2>Meet <em>Al-Harith</em>, the robot that checks every crop.<span class="ar">تعرّف على الحارث</span></h2>
     <p class="lead">Instead of a costly picking arm, Al-Harith inspects. It drives the farm's black line, stops at each plant and sorts what it sees, so the owner knows exactly what to harvest, leave or remove.</p>
     <div class="cls"><div class="cl"><i style="background:#e53935"></i><b>Ripe</b><span>Harvest</span></div><div class="cl"><i style="background:#9ccc65"></i><b>Unripe</b><span>Leave to grow</span></div><div class="cl"><i style="background:#8a5a22"></i><b>Damaged</b><span>Remove, recycle</span></div></div>
     <ul class="ticks"><li>Built on a Rocky robot base (16 × 22 cm) that follows a black line</li><li>ACEBOTT ESP32 camera with a model trained in Teachable Machine</li><li>Signals with lights and sound; accuracy testing in progress</li></ul>
   </div>
 </div></section>
 
-<section class="band ch" id="challenge"><div class="wrap">
-  <h2>Farming in one of the hottest, driest places on Earth.<span class="ar">التحدي</span></h2>
+<section class="band light" id="challenge"><div class="wrap">
+  <p class="eyebrow">02 — The challenge</p><h2>Farming in one of the hottest, driest places on Earth.<span class="ar">التحدي</span></h2>
   <div class="chs">
     <div class="c1"><b>≈ 90%</b><p>of the UAE's food is imported.</p></div>
     <div class="c1"><b>45 °C+</b><p>summer heat makes outdoor farming hard.</p></div>
@@ -243,40 +354,40 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band" id="systems"><div class="wrap">
-  <h2>Six systems. <em>One farm.</em><span class="ar">ستة أنظمة، مزرعة واحدة</span></h2>
-  <p class="lead">Each system senses its own part of the farm. Together they share one AI that decides what to do and explains it to the owner.</p>
+  <p class="eyebrow">03 — The systems</p><div class="shead"><h2>Six systems. <em>One farm.</em><span class="ar">ستة أنظمة، مزرعة واحدة</span></h2>
+  <p class="lead">Each system senses its own part of the farm. Together they share one AI that decides what to do and explains it to the owner.</p></div>
   <div class="syss">
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect y="112" width="300" height="38" fill="#14171a"/><g transform="translate(110 56)"><rect width="80" height="34" rx="9" fill="#2a3138"/><rect x="8" y="7" width="36" height="18" rx="4" fill="#5fe08a"/><rect x="54" y="-16" width="16" height="20" rx="4" fill="#3a4148"/><circle cx="62" cy="-6" r="5" fill="#6cc6ff"/><circle cx="14" cy="40" r="10" fill="#0d0f11"/><circle cx="66" cy="40" r="10" fill="#0d0f11"/></g></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect y="112" width="300" height="38" fill="#14171a"/><g transform="translate(110 56)"><rect width="80" height="34" rx="9" fill="#2a3138"/><rect x="8" y="7" width="36" height="18" rx="4" fill="#5fe08a"/><rect x="54" y="-16" width="16" height="20" rx="4" fill="#3a4148"/><circle cx="62" cy="-6" r="5" fill="#6cc6ff"/><circle cx="14" cy="40" r="10" fill="#0d0f11"/><circle cx="66" cy="40" r="10" fill="#0d0f11"/></g></svg></div>
       <div class="body"><div class="no">System 01<b>Flagship</b></div><h3>Al-Harith scout robot</h3><p>Patrols the farm, photographs each plant and sorts crops as ripe, unripe or damaged.</p><div class="pills"><span>Computer vision</span><span>Line following</span><span>ESP32 camera</span></div></div></article>
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="40" y="62" width="220" height="70" rx="8" fill="#7a4b2a" stroke="#c99665" stroke-width="5"/><g fill="#3a9433"><circle cx="80" cy="80" r="14"/><circle cx="130" cy="80" r="14"/><circle cx="180" cy="80" r="14"/><circle cx="230" cy="80" r="14"/><circle cx="105" cy="112" r="14"/><circle cx="155" cy="112" r="14"/><circle cx="205" cy="112" r="14"/></g><rect x="252" y="34" width="8" height="40" fill="#2b2f33"/><path d="M60 40 q4 8 0 12 q-4-4 0-12z M150 30 q4 8 0 12 q-4-4 0-12z" fill="#6cc6ff"/></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect x="40" y="62" width="220" height="70" rx="8" fill="#7a4b2a" stroke="#c99665" stroke-width="5"/><g fill="#3a9433"><circle cx="80" cy="80" r="14"/><circle cx="130" cy="80" r="14"/><circle cx="180" cy="80" r="14"/><circle cx="230" cy="80" r="14"/><circle cx="105" cy="112" r="14"/><circle cx="155" cy="112" r="14"/><circle cx="205" cy="112" r="14"/></g><rect x="252" y="34" width="8" height="40" fill="#2b2f33"/><path d="M60 40 q4 8 0 12 q-4-4 0-12z M150 30 q4 8 0 12 q-4-4 0-12z" fill="#6cc6ff"/></svg></div>
       <div class="body"><div class="no">System 02</div><h3>Soil plots and smart irrigation</h3><p>Soil-moisture sensors in Plot 1 and Plot 2 switch each pump on only when the soil is dry.</p><div class="pills"><span>Soil moisture</span><span>Auto pumps</span><span>micro:bit</span></div></div></article>
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="50" y="40" width="200" height="90" rx="10" fill="#eef3f4"/><g><rect x="64" y="54" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="82" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="110" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/></g><g fill="#58a83a"><circle cx="84" cy="56" r="10"/><circle cx="120" cy="56" r="10"/><circle cx="156" cy="56" r="10"/><circle cx="192" cy="56" r="10"/><circle cx="102" cy="84" r="10"/><circle cx="138" cy="84" r="10"/><circle cx="174" cy="84" r="10"/><circle cx="210" cy="84" r="10"/><circle cx="84" cy="112" r="10"/><circle cx="120" cy="112" r="10"/><circle cx="156" cy="112" r="10"/><circle cx="192" cy="112" r="10"/></g></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect x="50" y="40" width="200" height="90" rx="10" fill="#eef3f4"/><g><rect x="64" y="54" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="82" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/><rect x="64" y="110" width="172" height="14" rx="7" fill="#fff" stroke="#c5d0d6"/></g><g fill="#58a83a"><circle cx="84" cy="56" r="10"/><circle cx="120" cy="56" r="10"/><circle cx="156" cy="56" r="10"/><circle cx="192" cy="56" r="10"/><circle cx="102" cy="84" r="10"/><circle cx="138" cy="84" r="10"/><circle cx="174" cy="84" r="10"/><circle cx="210" cy="84" r="10"/><circle cx="84" cy="112" r="10"/><circle cx="120" cy="112" r="10"/><circle cx="156" cy="112" r="10"/><circle cx="192" cy="112" r="10"/></g></svg></div>
       <div class="body"><div class="no">System 03</div><h3>Hydroponic grow bed</h3><p>Plants grow in water instead of soil. Our basil grew 3 cm in 7 days with no soil.</p><div class="pills"><span>Up to 90% less water</span><span>Water-level alert</span><span>Pump cycle</span></div></div></article>
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="92" y="34" width="116" height="96" rx="8" fill="#dff1fb" opacity=".9" stroke="#8fb9cc" stroke-width="3"/><rect x="112" y="50" width="76" height="50" fill="#c7ced4" stroke="#8d969e" stroke-width="2"/><g fill="#6cc6ff"><path d="M124 108q5 8 0 12q-5-4 0-12z"/><path d="M150 112q5 8 0 12q-5-4 0-12z"/><path d="M176 106q5 8 0 12q-5-4 0-12z"/></g><path d="M40 60 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/><path d="M210 70 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect x="92" y="34" width="116" height="96" rx="8" fill="#dff1fb" opacity=".9" stroke="#8fb9cc" stroke-width="3"/><rect x="112" y="50" width="76" height="50" fill="#c7ced4" stroke="#8d969e" stroke-width="2"/><g fill="#6cc6ff"><path d="M124 108q5 8 0 12q-5-4 0-12z"/><path d="M150 112q5 8 0 12q-5-4 0-12z"/><path d="M176 106q5 8 0 12q-5-4 0-12z"/></g><path d="M40 60 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/><path d="M210 70 q30-20 50 0" stroke="#a9c2b0" stroke-width="3" fill="none"/></svg></div>
       <div class="body"><div class="no">System 04</div><h3>Water from the air (AWH)</h3><p>Cools humid air below its dew point so water condenses into droplets for irrigation. Shown as a display model.</p><div class="pills"><span>Dew point</span><span>Humidity-based</span><span>Optional add-on</span></div></div></article>
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="80" y="64" width="140" height="70" rx="6" fill="#d9a066" stroke="#9c6a3c" stroke-width="3"/><path d="M70 68 L150 30 L230 68Z" fill="#a8683a"/><g fill="#24468a" stroke="#9fb3d1"><path d="M96 64 L130 46 L150 46 L118 64Z"/><path d="M124 64 L154 46 L176 46 L148 64Z"/><path d="M154 64 L180 46 L204 46 L180 64Z"/></g><rect x="138" y="94" width="26" height="40" rx="3" fill="#6b4425"/><g transform="translate(110 118)"><ellipse rx="13" ry="10" fill="#fff"/><circle cx="10" cy="-8" r="7" fill="#fff"/><path d="M16 -9 l6 2 -6 2z" fill="#f2a31b"/></g><circle cx="204" cy="84" r="6" fill="#e4002b"/></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect x="80" y="64" width="140" height="70" rx="6" fill="#d9a066" stroke="#9c6a3c" stroke-width="3"/><path d="M70 68 L150 30 L230 68Z" fill="#a8683a"/><g fill="#24468a" stroke="#9fb3d1"><path d="M96 64 L130 46 L150 46 L118 64Z"/><path d="M124 64 L154 46 L176 46 L148 64Z"/><path d="M154 64 L180 46 L204 46 L180 64Z"/></g><rect x="138" y="94" width="26" height="40" rx="3" fill="#6b4425"/><g transform="translate(110 118)"><ellipse rx="13" ry="10" fill="#fff"/><circle cx="10" cy="-8" r="7" fill="#fff"/><path d="M16 -9 l6 2 -6 2z" fill="#f2a31b"/></g><circle cx="204" cy="84" r="6" fill="#e4002b"/></svg></div>
       <div class="body"><div class="no">System 05</div><h3>Solar smart chicken house</h3><p>Watches temperature and humidity, runs a fan to cool the hens, and a motion sensor sets off a light and siren to scare animals away.</p><div class="pills"><span>Solar powered</span><span>Fan control</span><span>PIR predator alarm</span></div></div></article>
-    <article class="sy"><div class="art"><svg viewBox="0 0 300 150"><rect x="146" y="40" width="8" height="96" fill="#2b2f33"/><rect x="110" y="44" width="80" height="6" rx="3" fill="#1d2125"/><g fill="#1d2125"><circle cx="110" cy="40" r="11"/><circle cx="190" cy="40" r="11"/><circle cx="150" cy="22" r="11"/></g><rect x="160" y="86" width="56" height="34" rx="3" fill="#24468a" stroke="#9fb3d1" stroke-width="2"/><circle cx="235" cy="36" r="16" fill="#e9c995"/></svg></div>
+    <article class="sy glow"><div class="art"><svg viewBox="0 0 300 150"><rect x="146" y="40" width="8" height="96" fill="#2b2f33"/><rect x="110" y="44" width="80" height="6" rx="3" fill="#1d2125"/><g fill="#1d2125"><circle cx="110" cy="40" r="11"/><circle cx="190" cy="40" r="11"/><circle cx="150" cy="22" r="11"/></g><rect x="160" y="86" width="56" height="34" rx="3" fill="#24468a" stroke="#9fb3d1" stroke-width="2"/><circle cx="235" cy="36" r="16" fill="#e9c995"/></svg></div>
       <div class="body"><div class="no">System 06</div><h3>Weather station</h3><p>An ACEBOTT station measures temperature, humidity and wind, so the farm can plan watering and cooling.</p><div class="pills"><span>Temperature</span><span>Humidity</span><span>Wind</span></div></div></article>
   </div>
 </div></section>
 
 <section class="band" id="loop" style="padding-top:0"><div class="wrap loop">
   <div class="lfig"><svg viewBox="0 0 520 520" role="img" aria-label="The farm loop: sense, think, act, talk, around the farm AI">
-    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8be36f"/></marker></defs>
-    <circle cx="260" cy="260" r="170" fill="none" stroke="#21402c" stroke-width="26"/>
-    <g fill="none" stroke="#8be36f" stroke-width="5" marker-end="url(#ah)"><path d="M300 94 A170 170 0 0 1 424 220"/><path d="M426 300 A170 170 0 0 1 300 426"/><path d="M220 426 A170 170 0 0 1 96 300"/><path d="M94 220 A170 170 0 0 1 220 94"/></g>
-    <circle cx="260" cy="260" r="92" fill="#132c1d" stroke="#8be36f" stroke-width="2"/>
-    <text x="260" y="252" text-anchor="middle" font-family="Outfit,sans-serif" font-size="26" font-weight="700" fill="#eef6ef">Farm AI</text>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d8b35c"/></marker></defs>
+    <circle cx="260" cy="260" r="170" fill="none" stroke="#1d3a28" stroke-width="26"/><circle class="spin" cx="260" cy="260" r="198" fill="none" stroke="#d8b35c" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 10"/>
+    <g fill="none" stroke="#d8b35c" stroke-width="4" marker-end="url(#ah)"><path d="M300 94 A170 170 0 0 1 424 220"/><path d="M426 300 A170 170 0 0 1 300 426"/><path d="M220 426 A170 170 0 0 1 96 300"/><path d="M94 220 A170 170 0 0 1 220 94"/></g>
+    <circle cx="260" cy="260" r="92" fill="#13241b" stroke="#d8b35c" stroke-width="1.5"/>
+    <text x="260" y="252" text-anchor="middle" font-family="Playfair Display,serif" font-size="30" font-weight="500" fill="#eef6ef">Farm AI</text>
     <text x="260" y="280" text-anchor="middle" font-family="Readex Pro,sans-serif" font-size="15" fill="#a9c2b0">one brain, six systems</text>
-    <g font-family="Outfit,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#07130c">
+    <g font-family="Inter,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#07130c">
       <circle cx="260" cy="90" r="40" fill="#6cc6ff"/><text x="260" y="96">Sense</text>
       <circle cx="430" cy="260" r="40" fill="#8be36f"/><text x="430" y="266">Think</text>
       <circle cx="260" cy="430" r="40" fill="#e9c995"/><text x="260" y="436">Act</text>
       <circle cx="90" cy="260" r="40" fill="#f29bd0"/><text x="90" y="266">Talk</text>
     </g></svg></div>
   <div>
-    <h2>One loop, <em>no guesswork.</em><span class="ar">كيف يعمل النظام</span></h2>
+    <p class="eyebrow">04 — How it works</p><h2>One loop, <em>no guesswork.</em><span class="ar">كيف يعمل النظام</span></h2>
     <p class="lead">The farm reacts to what its sensors see, not to a fixed timer.</p>
     <div class="steps" style="margin-top:22px">
       <div class="step"><i style="background:#6cc6ff">1</i><div><h3>Sense</h3><p>Weather, soil moisture, water levels, chicken-house sensors and Al-Harith's camera.</p></div></div>
@@ -288,29 +399,44 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band imp" id="impact"><div class="wrap">
-  <h2>Less waste. Less water. <em>More food.</em><span class="ar">لماذا يهم</span></h2>
+  <p class="eyebrow">05 — Impact</p><h2>Less waste. Less water. <em>More food.</em><span class="ar">لماذا يهم</span></h2>
   <div class="stats">
     <div class="stat"><b>24/7</b><p>monitoring of soil, water, weather and animals</p></div>
-    <div class="stat"><b>6</b><p>connected smart systems on one farm</p></div>
-    <div class="stat"><b>≤ 90%</b><p>less water for hydroponic plants than for soil</p></div>
-    <div class="stat"><b>2</b><p>languages: Al-Harith speaks Arabic and English</p></div>
+    <div class="stat"><b data-n="6">6</b><p>connected smart systems on one farm</p></div>
+    <div class="stat"><b>≤ <span data-n="90">90</span>%</b><p>less water for hydroponic plants than for soil</p></div>
+    <div class="stat"><b data-n="2">2</b><p>languages: Al-Harith speaks Arabic and English</p></div>
   </div>
 </div></section>
 
 <section class="band" id="build"><div class="wrap">
+  <p class="eyebrow">06 — The build</p>
   <div class="galhead"><h2>Real machines, <em>built by hand.</em><span class="ar">من صنع الطالبات</span></h2>
     <div class="nav2"><button id="gprev" aria-label="Previous photo">‹</button><button id="gnext" aria-label="Next photo">›</button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Photos of the build">
-    <figure><img src="img/build1.jpg" alt="A student cutting material for the prototype" loading="lazy"><figcaption><b>Fabrication</b><span>Cutting and assembling the farm parts</span></figcaption></figure>
-    <figure><img src="img/build2.jpg" alt="A student coding and testing a robot controller" loading="lazy"><figcaption><b>Coding and testing</b><span>Programming the boards and robot</span></figcaption></figure>
-    <figure><img src="img/build3.jpg" alt="A student assembling sensors in a soil plot" loading="lazy"><figcaption><b>Sensors and assembly</b><span>Wiring the soil plots and sensors</span></figcaption></figure>
-    <figure class="wide"><img src="img/build4.jpg" alt="Heat-pressing a 'Ripe' label for the sorting boxes" loading="lazy"><figcaption><b>Labelling</b><span>Making the ripe and recycle labels</span></figcaption></figure>
+    <figure><div class="im"><img src="img/build1.jpg" alt="A student cutting material for the prototype" loading="lazy"></div><figcaption><b>Fabrication</b><span>Cutting and assembling the farm parts</span></figcaption></figure>
+    <figure><div class="im"><img src="img/build2.jpg" alt="A student coding and testing a robot controller" loading="lazy"></div><figcaption><b>Coding and testing</b><span>Programming the boards and robot</span></figcaption></figure>
+    <figure><div class="im"><img src="img/build3.jpg" alt="A student assembling sensors in a soil plot" loading="lazy"></div><figcaption><b>Sensors and assembly</b><span>Wiring the soil plots and sensors</span></figcaption></figure>
+    <figure class="wide"><div class="im"><img src="img/build4.jpg" alt="Heat-pressing a 'Ripe' label for the sorting boxes" loading="lazy"></div><figcaption><b>Labelling</b><span>Making the ripe and recycle labels</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="journey" style="background:var(--bg2)"><div class="wrap">
+  <p class="eyebrow">07 — The journey</p>
+  <div class="shead"><h2>The prototype <em>journey.</em><span class="ar">رحلة النموذج</span></h2>
+  <p class="lead">Three versions, each one better than the last.</p></div>
+  <div class="jrny" id="jrny"><div class="rail" aria-hidden="true"><i></i></div>
+    <div class="jst"><figure data-lb><img src="img/proto-1.jpg" alt="First prototype: a white card model with a sorting ramp, hydroponic boxes and a chicken house" loading="lazy"></figure><span class="dot"></span>
+      <div class="txt"><span class="num">01</span><h3>First prototype</h3><p>The first build in white card, with the sorting ramp, hydroponic boxes and the chicken house.</p></div></div>
+    <div class="jst"><figure data-lb><img src="img/proto-2.jpg" alt="Second prototype on a green board with soil plots, a line track, a weather station and a solar chicken house" loading="lazy"></figure><span class="dot"></span>
+      <div class="txt"><span class="num">02</span><h3>Second prototype</h3><p>Moved to a green board, with soil plots, a line track for the robot, a weather station and a solar-powered chicken house.</p></div></div>
+    <div class="jst"><figure data-lb><img src="img/proto-3.jpg" alt="Final prototype: the complete farm on a printed mat with Ripe and Recycling boxes, water harvesting, hydroponics and Al-Harith" loading="lazy"></figure><span class="dot"></span>
+      <div class="txt"><span class="num">03</span><h3>Final prototype</h3><p>The complete farm, with the Ripe and Recycling boxes, water harvesting, hydroponics, Al-Harith, and the printed mat and display board.</p></div></div>
   </div>
 </div></section>
 
 <section class="band" id="assistant" style="background:var(--panel)"><div class="wrap asst">
   <div>
-    <h2>Al-Harith, the <em>voice of the farm.</em><span class="ar">الحارث، صوت المزرعة</span></h2>
+    <p class="eyebrow">08 — The assistant</p><h2>Al-Harith, the <em>voice of the farm.</em><span class="ar">الحارث، صوت المزرعة</span></h2>
     <p class="lead">Owners just ask. Al-Harith reads the live sensors and answers in Arabic or English, so anyone can run the farm, even without farming experience.</p>
     <ul class="ticks"><li>Understands English and Emirati Arabic</li><li>Answers only from real readings, and says when a sensor is offline</li><li>Runs on the farm's own laptop with Whisper speech recognition</li></ul>
     <p class="small">Try it on the phone. This demo uses sample readings; the real assistant runs on our farm dashboard with live sensors.</p>
@@ -327,7 +453,7 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
 <section class="band"><div class="wrap dash">
   <div class="shot"><img src="img/dashboard.jpg" alt="The farm dashboard showing Plot 2 with soil moisture graph, plants and pump controls" loading="lazy"></div>
   <div>
-    <h2>The whole farm, <em>on one screen.</em><span class="ar">لوحة التحكم</span></h2>
+    <p class="eyebrow">09 — The dashboard</p><h2>The whole farm, <em>on one screen.</em><span class="ar">لوحة التحكم</span></h2>
     <div class="feat">
       <div><b>Live readings and graphs</b><span>Every zone, updated every few seconds, with history from 15 minutes to 7 days.</span></div>
       <div><b>Smart alerts</b><span>Dry soil, low tank, heat in the chicken house, predators, damaged crops.</span></div>
@@ -337,12 +463,12 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
-<section class="band biz" id="business"><div class="wrap">
-  <h2>Two packages for <em>UAE homes.</em><span class="ar">النموذج التجاري</span></h2>
-  <p class="lead">For UAE families first, then GCC countries with similar heat, space and resources.</p>
+<section class="band light" id="business"><div class="wrap">
+  <p class="eyebrow">10 — Business</p><div class="shead"><h2>Two packages for <em>UAE homes.</em><span class="ar">النموذج التجاري</span></h2>
+  <p class="lead">For UAE families first, then GCC countries with similar heat, space and resources.</p></div>
   <div class="packs">
-    <div class="pk"><h3>Basic</h3><div class="price">AED 9,200</div><ul><li>Solar power and irrigation</li><li>Soil-moisture sensors</li><li>Hydroponics and smart chicken house</li><li>Al-Harith robot and voice assistant</li></ul></div>
-    <div class="pk adv"><h3>Advanced</h3><div class="price">AED 11,000</div><ul><li>Everything in Basic</li><li>4 extra watering zones</li><li>A second Al-Harith robot</li><li>AWH add-on (optional)</li></ul></div>
+    <div class="pk glow"><h3>Basic</h3><div class="price">AED 9,200</div><ul><li>Solar power and irrigation</li><li>Soil-moisture sensors</li><li>Hydroponics and smart chicken house</li><li>Al-Harith robot and voice assistant</li></ul></div>
+    <div class="pk adv glow"><h3>Advanced</h3><div class="price">AED 11,000</div><ul><li>Everything in Basic</li><li>4 extra watering zones</li><li>A second Al-Harith robot</li><li>AWH add-on (optional)</li></ul></div>
   </div>
   <div class="scroll"><table><thead><tr><th>Illustrative figures</th><th>Basic</th><th>Advanced</th></tr></thead><tbody>
     <tr><td>Parts cost (BOM)</td><td>AED 6,110</td><td>AED 7,320</td></tr>
@@ -353,19 +479,35 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band" id="team"><div class="wrap">
-  <h2>The team <em>behind it all.</em><span class="ar">فريق العمل</span></h2>
+  <p class="eyebrow">11 — The team</p><h2>The team <em>behind it all.</em><span class="ar">فريق العمل</span></h2>
+  <div class="teamtop">
+  <figure class="hero-photo" data-lb><img src="img/team-students.jpg" alt="The three students of the AI Feeds the Future team in their team hoodies in front of a UAE flag"></figure>
   <div class="team">
-    <div class="tm"><div class="av" style="background:#8be36f">A</div><h3>Alia Al Falasi</h3><p>Robot build and coding</p></div>
-    <div class="tm"><div class="av" style="background:#6cc6ff">R</div><h3>Roudha Al Hammadi</h3><p>Design and woodwork</p></div>
-    <div class="tm"><div class="av" style="background:#e9c995">S</div><h3>Shatha Adel</h3><p>Research and presentation</p></div>
+    <div class="tm"><div class="av" style="background:#d8b35c">A</div><h3>Alia Al Falasi</h3><p>Robot build and coding</p></div>
+    <div class="tm"><div class="av" style="background:#9fd3b0">R</div><h3>Roudha Al Hammadi</h3><p>Design and woodwork</p></div>
+    <div class="tm"><div class="av" style="background:#ecd9b0">S</div><h3>Shatha Adel</h3><p>Research and presentation</p></div>
+  </div>
   </div>
   <div class="made"><span><b>100% made by students</b> under teacher supervision.</span><span>Supervisors: Ms. Omnia Tarek and Dr. Samar Amer</span></div>
+  <div class="road"><p class="eyebrow">On the road to Rome</p>
+  <div class="mosaic">
+    <figure data-lb><img src="img/team-full.jpg" alt="The team with their supervisors at Dubai Schools Al Khawaneej" loading="lazy"></figure>
+    <figure class="l" data-lb><img src="img/trip-school.jpg" alt="The students from behind, showing the UAE to Italy design on their hoodies" loading="lazy"></figure>
+    <figure data-lb><img src="img/trip-airport.jpg" alt="Three students holding the UAE flag at Dubai airport" loading="lazy"></figure>
+    <figure class="l" data-lb><img src="img/trip-flag.jpg" alt="The team and supervisors holding the UAE flag at the airport" loading="lazy"></figure>
+    <figure data-lb><img src="img/trip-banner.jpg" alt="The students and a supervisor in front of a giant UAE flag" loading="lazy"></figure>
+    <figure class="l" data-lb><img src="img/trip-plane.jpg" alt="The team with the UAE flag at the airport window, before the flight" loading="lazy"></figure>
+    <figure class="l" data-lb><img src="img/trip-backs.jpg" alt="The team waving, with the UAE to Italy hoodies" loading="lazy"></figure>
+    <figure data-lb><img src="img/trip-atrium.jpg" alt="The three students in the school atrium" loading="lazy"></figure>
+  </div></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <div class="logos"><img class="p" src="logo.png" alt="AI Feeds the Future logo"><span class="s"><img src="school.png" alt="Dubai Schools Al Khawaneej"></span></div>
   <p>AI Feeds the Future · Dubai Schools Al Khawaneej · Dubai, UAE<br>Fibonacci competition and 9th ITECX International Congress, Rome · 2026</p>
 </div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbimg" alt=""><button class="x" id="lbx" aria-label="Close">✕</button><button class="p" id="lbp" aria-label="Previous photo">‹</button><button class="n" id="lbn" aria-label="Next photo">›</button></div>
 
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
@@ -529,6 +671,41 @@ footer p{margin:0;font-size:14px;color:var(--mute)}
   $('sugg').innerHTML = QA.slice(2).map(([q]) => `<button type="button" dir="auto">${q}</button>`).join('');
   $('sugg').querySelectorAll('button').forEach(b => b.onclick = () => ask(b.textContent));
   $('askf').addEventListener('submit', e => { e.preventDefault(); ask($('askq').value); $('askq').value = ''; });
+
+  // ---------------- nav state, progress bar, active link ----------------
+  const nav = $('nav'), prog = $('prog'), lk = [...document.querySelectorAll('.links a')];
+  const onScroll = () => { const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 40); prog.style.transform = `scaleX(${H > 0 ? y / H : 0})`;
+    let cur = null; for (const a of lk) { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * 0.35) cur = a; }
+    lk.forEach(a => a.classList.toggle('act', a === cur));
+    const j = $('jrny'); if (j) { const r = j.getBoundingClientRect(); j.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height)).toFixed(3)); } };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // ---------------- scroll reveal + count-up ----------------
+  const count = el => { const n = +el.dataset.n; if (calm) return; const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; el.textContent = '0'; requestAnimationFrame(f); };
+  const groups = ['.band .eyebrow', '.band h2', '.band .lead', '.rfig', '.cls', '.ticks', '.c1', '.sy', '.lfig', '.step', '.stat', '.gal figure', '.jst', '.phone', '.shot', '.feat div', '.pk', '.scroll', '.hero-photo', '.tm', '.made', '.mosaic figure'];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.classList.add('in');
+    el.querySelectorAll('[data-n]').forEach(count);
+    setTimeout(() => el.classList.remove('rv'), 1000 + parseFloat(el.style.getPropertyValue('--d') || 0) * 1000); }), {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  groups.forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el.closest('.hero')) return;
+    const sib = [...el.parentElement.children].filter(c => c.matches(sel)); const i = Math.max(0, sib.indexOf(el));
+    el.classList.add('rv'); el.style.setProperty('--d', Math.min(i * 0.09, 0.45) + 's'); io.observe(el); }));
+
+  // ---------------- glow that follows the pointer on cards ----------------
+  document.querySelectorAll('.glow').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+
+  // ---------------- photo viewer ----------------
+  const lbs = [...document.querySelectorAll('[data-lb] img')], lb = $('lb'), lbimg = $('lbimg'); let li = 0, back = null;
+  const show = i => { li = (i + lbs.length) % lbs.length; lbimg.src = lbs[li].src; lbimg.alt = lbs[li].alt; };
+  const open = i => { back = document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('lbx').focus(); };
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; if (back) back.focus(); };
+  lbs.forEach((im, i) => { const f = im.closest('[data-lb]'); f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Open photo: ' + im.alt);
+    f.onclick = () => open(i); f.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } }; });
+  $('lbx').onclick = close; $('lbp').onclick = () => show(li - 1); $('lbn').onclick = () => show(li + 1);
+  lb.onclick = e => { if (e.target === lb) close(); };
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(li + 1); if (e.key === 'ArrowLeft') show(li - 1); });
 }
 </script>
 </body>
